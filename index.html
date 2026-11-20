@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Maiten - Ficha de compra: estanques, bomba sumergible y tuberia</title>
+<style>
+  :root{
+    --azul:#12385c; --azul2:#1d5b8f; --gris:#4a5560; --linea:#dfe4ea;
+    --fondo:#f6f8fa; --ok:#1c7c4a; --alerta:#a8321f; --suave:#eef3f8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:#1f2933;
+       font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  header{background:var(--azul);color:#fff;padding:28px 24px 22px}
+  header h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:.2px}
+  header p{margin:2px 0;font-size:.92rem;color:#cfe0ef}
+  main{max-width:1080px;margin:0 auto;padding:24px}
+  section{background:#fff;border:1px solid var(--linea);border-radius:8px;
+          padding:20px 22px;margin-bottom:22px}
+  h2{margin:0 0 14px;font-size:1.15rem;color:var(--azul);
+     border-bottom:2px solid var(--suave);padding-bottom:8px}
+  h3{margin:18px 0 8px;font-size:1rem;color:var(--azul2)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:.9rem}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+  th{background:var(--suave);color:var(--azul);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{border:1px solid var(--linea);border-radius:8px;overflow:hidden;
+        display:flex;flex-direction:column;background:#fff}
+  .card .foto{background:#fff;height:200px;display:flex;align-items:center;justify-content:center;
+              border-bottom:1px solid var(--linea);padding:10px}
+  .card .foto img{max-width:100%;max-height:180px;object-fit:contain}
+  .card .cuerpo{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
+  .card h4{margin:0;font-size:.98rem;color:var(--azul)}
+  .card .marca{font-size:.78rem;color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
+  .card ul{margin:6px 0 0;padding-left:18px;font-size:.85rem;color:#33414d}
+  .card a{font-size:.82rem;color:var(--azul2)}
+  .precio{font-weight:600;color:#1f2933}
+  .tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:10px;
+       background:var(--suave);color:var(--azul);margin-right:6px}
+  .tag.ok{background:#e3f3e9;color:var(--ok)}
+  .tag.alerta{background:#fbe9e6;color:var(--alerta)}
+  .nota{background:#fffdf5;border-left:4px solid #e2b53c;padding:10px 14px;
+        font-size:.87rem;margin:12px 0;border-radius:0 6px 6px 0}
+  .nota.roja{background:#fdf2f0;border-left-color:var(--alerta)}
+  .nota.verde{background:#f1f8f4;border-left-color:var(--ok)}
+  code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:.85em}
+  .dos{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+  @media (max-width:760px){.dos{grid-template-columns:1fr}}
+  footer{max-width:1080px;margin:0 auto 40px;padding:0 24px;font-size:.8rem;color:var(--gris)}
+  footer a{color:var(--azul2)}
+  @media print{
+    body{background:#fff}
+    section{break-inside:avoid;border-color:#bbb}
+    header{background:#fff;color:#000;border-bottom:2px solid #000}
+    header p{color:#333}
+    .card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>El Maiten &middot; ficha de compra</h1>
+  <p>Estanques, bomba sumergible y tuberia de impulsion &mdash; sector El Maiten, comuna de Navidad, region de O'Higgins</p>
+  <p>Predio de 2,83 ha &middot; desnivel de la linea 70,28 m &middot; version 2026-11-20 (bomba sumergible)</p>
+</header>
+
+<main>
+
+<section>
+  <h2>1. Cuadro de resumen del sistema</h2>
+  <table>
+    <thead>
+      <tr><th>Componente</th><th>Especificacion</th><th class="num">Cifra de control</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Estanque 1</strong><br><span class="marca">abajo, con la bomba adentro</span></td>
+        <td>5.000 L, PEAD vertical, opaco, grado alimenticio, con flotador de llenado desde el pozo</td>
+        <td class="num">3.880 L utiles</td>
+      </tr>
+      <tr>
+        <td><strong>Estanque 2</strong><br><span class="marca">arriba, alimenta la casa</span></td>
+        <td>2.400 L (o 2.500 L), PEAD vertical, opaco, sobre plataforma, con interruptor de nivel</td>
+        <td class="num">2.293 L utiles</td>
+      </tr>
+      <tr>
+        <td><strong>Bomba</strong></td>
+        <td><strong>Sumergible de 4"</strong>, 1,1 kW (1,5 HP), 220 V, descarga 1 1/2", colgada dentro del estanque 1</td>
+        <td class="num">1,9 m&sup3;/h a 84 m<br>~19 min/dia</td>
+      </tr>
+      <tr>
+        <td><strong>Tuberia</strong></td>
+        <td>PEAD PE 100, 32 mm PN16 (SDR 11), pared 2,9 mm, ID 26,2 mm, 266 m</td>
+        <td class="num">v = 0,98 m/s<br>hf = 11,8 m</td>
+      </tr>
+      <tr>
+        <td><strong>Instalacion</strong></td>
+        <td>Tuberia enterrada 0,6&ndash;0,8 m; bomba suspendida con cable de acero inoxidable</td>
+        <td class="num">8,4 bar<br>11,8 bar con ariete</td>
+      </tr>
+      <tr>
+        <td><strong>Consumo electrico</strong></td>
+        <td>0,51 kWh/m&sup3;</td>
+        <td class="num">~110 kWh/ano</td>
+      </tr>
+      <tr>
+        <td><strong>Reserva</strong></td>
+        <td>6.173 L utiles entre ambos estanques</td>
+        <td class="num">10,3 dias<br>3,8 solo el superior</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="nota">
+    El equipo lo dimensiona la demanda de la casa (4 personas, 1 semana, 150 L/persona/dia = 4,2 m&sup3;),
+    no el tamano de los estanques. La bomba va sumergida dentro del estanque 1: no hay aspiracion, ni
+    cebado, ni valvula de pie.
+  </div>
+</section>
+
+<section>
+  <h2>2. Estanques</h2>
+  <p>Se compran como equipo de linea, sin encargo. Las capacidades que interesan son <strong>5.000 L</strong>
+  (inferior) y <strong>2.400 L</strong> (superior: en el retail chileno el tamano es 2.400, no 2.500).</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="foto"><img src="https://media.falabella.com/sodimacCL/2777509_01/public"
+           alt="Estanque vertical de polietileno 5000 litros INFRAPLAST"></div>
+      <div class="cuerpo">
+        <span class="marca">Infraplast &middot; Sodimac</span>
+        <h4>Estanque vertical polietileno 5.000 L</h4>
+        <div><span class="tag ok">estanque 1</span></div>
+        <ul>
+          <li>178 cm de diametro x 230 cm de alto</li>
+          <li>Polietileno gris, 100 % virgen</li>
+          <li>Precio de referencia: <span class="precio">$446.890</span></li>
+          <li>Sin stock al momento de la revision: confirmar</li>
+        </ul>
+        <a href="https://www.sodimac.cl/sodimac-cl/articulo/110251214/estanque-vertical-polietileno-5000-l/110251219" target="_blank" rel="noopener">Ver ficha del producto</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto"><img src="https://media.falabella.com/sodimacCL/6319262_001/w=1200,h=1200,fit=cover"
+           alt="Estanque Vertical Estandar 5500 L Amerplast"></div>
+      <div class="cuerpo">
+        <span class="marca">Amerplast &middot; Sodimac</span>
+        <h4>Estanque Vertical Estandar 5.500 L</h4>
+        <div><span class="tag">alternativa estanque 1</span></div>
+        <ul>
+          <li>245 cm de diametro x 120 cm de alto (bajo y ancho)</li>
+          <li>Apto agua potable, superficie o torre</li>
+          <li>No incluye salida ni flotador</li>
+          <li>Precio: consultar en tienda</li>
+        </ul>
+        <a href="https://www.sodimac.cl/sodimac-cl/articulo/110244145/Estanque-Vertical-Estandar-5500-L/110244153" target="_blank" rel="noopener">Ver ficha del producto</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto"><img src="https://media.falabella.com/sodimacCL/68527_01/w=1200,h=1200,fit=cover"
+           alt="Estanque vertical de polietileno 2400 litros INFRAPLAST"></div>
+      <div class="cuerpo">
+        <span class="marca">Infraplast &middot; Sodimac</span>
+        <h4>Estanque vertical polietileno 2.400 L</h4>
+        <div><span class="tag ok">estanque 2</span></div>
+        <ul>
+          <li>165 cm de diametro x 155 cm de alto</li>
+          <li>Polietileno, garantia 6 meses</li>
+          <li>Precio de referencia: <span class="precio">$150.990</span></li>
+          <li>Agotado en la revision: revisar disponibilidad</li>
+        </ul>
+        <a href="https://www.sodimac.cl/sodimac-cl/articulo/110559663/Estanque-vertical-polietileno-2400-l/110559664" target="_blank" rel="noopener">Ver ficha del producto</a>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>Antes de comprar un estanque</h3>
+  <table>
+    <thead><tr><th>Criterio</th><th>Que exigir</th></tr></thead>
+    <tbody>
+      <tr><td>Material</td><td>Polietileno virgen grado alimenticio, <strong>opaco</strong> (los translucidos crían algas)</td></tr>
+      <tr><td>Tapa y accesorios</td><td>Tapa con escotilla, respiro con malla y rebalse</td></tr>
+      <tr><td>Resistencia UV</td><td>Negro o azul con proteccion UV; si queda a la intemperie, a la sombra</td></tr>
+      <tr><td>Peso lleno</td><td>5.000 L &asymp; 5,5 t; 2.400 L &asymp; 2,7 t: plataforma o anillo de hormigon nivelado</td></tr>
+      <tr><td>Acceso</td><td>Diametros de 1,65 a 2,45 m: verificar que el camion y la ladera lo permitan</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Bomba sumergible colgada en el estanque 1</h2>
+
+  <div class="dos">
+    <div>
+      <h3>Punto de trabajo</h3>
+      <table>
+        <tbody>
+          <tr><td>Caudal de diseno</td><td class="num">1,44 m&sup3;/h (0,40 L/s)</td></tr>
+          <tr><td>Altura manometrica</td><td class="num">79,7 m</td></tr>
+          <tr><td>Desnivel estatico</td><td class="num">70,28 m</td></tr>
+          <tr><td>Friccion (253 m, PEAD 32)</td><td class="num">7,22 m</td></tr>
+          <tr><td>Perdidas menores</td><td class="num">0,20 m</td></tr>
+          <tr><td>Residual en la descarga</td><td class="num">2,0 m</td></tr>
+          <tr><td>Potencia hidraulica</td><td class="num">0,31 kW</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Curva que debe cumplir</h3>
+      <table>
+        <thead><tr><th>Caudal</th><th class="num">Altura requerida</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td class="num">72,3 m</td></tr>
+          <tr><td>0,72 m&sup3;/h</td><td class="num">74,5 m</td></tr>
+          <tr><td>1,08 m&sup3;/h</td><td class="num">76,7 m</td></tr>
+          <tr><td><strong>1,44 m&sup3;/h</strong></td><td class="num"><strong>79,7 m</strong></td></tr>
+          <tr><td>1,80 m&sup3;/h</td><td class="num">83,3 m</td></tr>
+          <tr><td>2,16 m&sup3;/h</td><td class="num">87,6 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="nota roja">
+    <strong>El requisito duro es el cierre: la bomba tiene que dar mas de 72,3 m a caudal cero.</strong>
+    Cualquier equipo con altura de cierre menor no puede llenar el estanque alto, por chico que sea el
+    caudal. En la serie Propumps eso descarta los modelos de 0,55 y 0,75 kW.
+  </div>
+
+  <h3>Tres alternativas</h3>
+  <p>La primera y la segunda tienen curva de fabricante verificada contra la curva del sistema de esta
+  linea. La tercera es una familia equivalente que hay que cotizar con su curva.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="foto"><img src="https://puntobombas.cl/wp-content/uploads/2025/03/Bombas-sumergibles-para-pozos-de-4-pulgadas-serie-4SRM-marca-Propumps-punto-bombas.png"
+           alt="Bomba sumergible para pozo de 4 pulgadas serie 4SRM Propumps"></div>
+      <div class="cuerpo">
+        <span class="marca">Propumps &middot; 4" &middot; 4SRM4</span>
+        <h4>4SRM4/14 &mdash; 1,1 kW (1,5 HP)</h4>
+        <div><span class="tag ok">recomendada</span></div>
+        <ul>
+          <li>Descarga 1 1/2" &middot; 220 V monofasico &middot; IP68 &middot; AISI 304</li>
+          <li>Curva: 93 m a caudal 0 &middot; 84 m a 33 L/min</li>
+          <li>Punto en esta linea: <strong>1,9 m&sup3;/h a 84,4 m</strong> (0,53 L/s)</li>
+          <li>Incluye 30 m de cable y caja partidora</li>
+        </ul>
+        <a href="https://puntobombas.cl/tienda/bombas-sumergibles-para-pozos-de-4-serie-4srm-marca-propumps/" target="_blank" rel="noopener">Ficha del producto</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto"><img src="https://puntobombas.cl/wp-content/uploads/2025/03/Bombas-sumergibles-para-pozos-de-4-pulgadas-serie-4SRM-marca-Propumps-punto-bombas.png"
+           alt="Bomba sumergible para pozo de 4 pulgadas serie 4SRM Propumps, version de mayor potencia"></div>
+      <div class="cuerpo">
+        <span class="marca">Propumps &middot; 4" &middot; 4SRM4</span>
+        <h4>4SRM4/19 &mdash; 1,5 kW (2 HP)</h4>
+        <div><span class="tag alerta">sobredimensionada</span></div>
+        <ul>
+          <li>Descarga 1 1/2" &middot; 220 V monofasico &middot; IP68</li>
+          <li>Curva: 126 m a caudal 0 &middot; 110 m a 50 L/min</li>
+          <li>Punto en esta linea: <strong>3,36 m&sup3;/h a 106 m</strong></li>
+          <li>13 bar con ariete: al limite de PN16. Solo si se quiere margen</li>
+        </ul>
+        <a href="https://puntobombas.cl/tienda/bombas-sumergibles-para-pozos-de-4-serie-4srm-marca-propumps/" target="_blank" rel="noopener">Ficha del producto</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="foto"><img src="https://puntobombas.cl/wp-content/uploads/2024/11/Bombas-sumergibles-para-pozos-de-3p-serie-XRm-marca-LEO-punto-bombas.png"
+           alt="Bomba sumergible para pozo de 3 pulgadas serie XRm LEO"></div>
+      <div class="cuerpo">
+        <span class="marca">LEO &middot; 3" &middot; XRm</span>
+        <h4>3XRm 2/27 (1 HP) o 2/39 (1,5 HP)</h4>
+        <div><span class="tag">a cotizar con curva</span></div>
+        <ul>
+          <li>Descarga 1" &middot; 220 V &middot; AISI 304 &middot; 30 m de cable</li>
+          <li>Nominal 2 m&sup3;/h; 27 y 39 etapas respectivamente</li>
+          <li>Es la familia chica que puede superar los 72 m de cierre</li>
+          <li><strong>Pedir la curva H&ndash;Q antes de comprar</strong></li>
+        </ul>
+        <a href="https://puntobombas.cl/tienda/bombas-sumergibles-para-pozos-de-3serie-xrm-marca-leo/" target="_blank" rel="noopener">Ficha del producto</a>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>Instalacion dentro del estanque</h3>
+  <table>
+    <thead><tr><th>Punto</th><th>Especificacion</th></tr></thead>
+    <tbody>
+      <tr><td>Suspension</td><td><strong>Cable de acero inoxidable</strong> desde una viga o travesano sobre el estanque. Nunca de la tapa de polietileno ni del cable electrico</td></tr>
+      <tr><td>Altura de la boca</td><td>20&ndash;25 cm sobre el fondo</td></tr>
+      <tr><td>Nivel minimo</td><td>25 cm sobre la boca, con corte por flotador o electrodo: <strong>obligatorio</strong></td></tr>
+      <tr><td>Descarga</td><td>Tramo flexible de 0,5&ndash;1 m entre la bomba y el tubo, para desacoplar vibracion</td></tr>
+      <tr><td>Paso por la tapa</td><td>Prensaestopas o pasamuros sellado para cable y tuberia</td></tr>
+      <tr><td>Volumen muerto</td><td>~1.120 L del estanque 1 (capa de 45 cm que no se puede usar)</td></tr>
+      <tr><td>Volumen util</td><td>3.880 L abajo y 2.293 L arriba</td></tr>
+      <tr><td>Autonomia</td><td>10,3 dias con ambos llenos; 3,8 dias solo el estanque 2</td></tr>
+    </tbody>
+  </table>
+
+  <div class="nota">
+    <strong>Por que el motor baja de 1,5 kW a 1,1 kW.</strong> La bomba de superficie obligaba a un
+    motor de 1,5 kW porque las familias multicelulares no escalonan mas fino con 80 m de carga. Una
+    sumergible de pozo resuelve ese punto con 1,1 kW y entrega lo mismo, con mejor rendimiento y sin
+    aspiracion.
+  </div>
+</section>
+
+<section>
+  <h2>4. Tuberia</h2>
+
+  <table>
+    <thead><tr><th>Item</th><th>Especificacion</th></tr></thead>
+    <tbody>
+      <tr><td>Material</td><td>PEAD PE 100, negro con proteccion UV, grado alimenticio</td></tr>
+      <tr><td>Diametro</td><td><strong>32 mm exterior, PN16 (SDR 11)</strong>, pared 2,9 mm, diametro interior 26,2 mm</td></tr>
+      <tr><td>Cantidad</td><td><strong>266 m</strong> (253 m medidos + 5 % por curvas y empalmes)</td></tr>
+      <tr><td>Presentacion</td><td>3 rollos de 100 m (mejor que 6 de 50: menos uniones)</td></tr>
+      <tr><td>Union</td><td>Electrofusion o compresion PN16. No usar PVC ni manguera de riego</td></tr>
+      <tr><td>Presion de trabajo</td><td>7,8 bar estaticos &middot; 10,4 bar con golpe de ariete &rarr; <strong>PN10 no alcanza</strong></td></tr>
+      <tr><td>Velocidad y perdida</td><td>0,74 m/s &middot; 7,22 m de friccion en 253 m</td></tr>
+    </tbody>
+  </table>
+
+  <div class="nota roja">
+    <strong>No es manguera.</strong> Las mangueras de riego del mismo diametro exterior tienen pared de
+    1,5&ndash;2 mm (PN4 o PN6) y no soportan los 7,8 bar. Al recibir, verificar el marcado
+    <code>PE 100 &middot; 32 mm &middot; PN16 &middot; SDR 11</code> y medir los 2,9 mm de pared.
+  </div>
+
+  <h3>Enterrada, no al sol</h3>
+  <table>
+    <thead><tr><th>Motivo</th><th>Efecto medible</th></tr></thead>
+    <tbody>
+      <tr><td>Radiacion UV</td><td>El PEAD al sol se fisura y pierde resistencia; la garantia vale enterrado</td></tr>
+      <tr><td>Temperatura</td><td>Con agua estancada al sol el tubo pasa los 40&ndash;50 &deg;C y el PN16 baja a ~12 bar o menos: se pierde el margen frente a los 10,4 bar de ariete</td></tr>
+      <tr><td>Dilatacion</td><td>0,2 mm por metro y por grado: con 25 &deg;C de variacion, 253 m se mueven ~1,3 m</td></tr>
+      <tr><td>Danos</td><td>Animales, cortadora, vehiculos, vandalismo</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead><tr><th>Punto de instalacion</th><th>Especificacion</th></tr></thead>
+    <tbody>
+      <tr><td>Tapada</td><td>0,6&ndash;0,8 m (minimo 0,5 m); 1,0 m bajo cruce de vehiculos</td></tr>
+      <tr><td>Cama</td><td>10 cm de arena bajo el tubo y 20 cm sobre el, sin piedras</td></tr>
+      <tr><td>Tendido</td><td>Ondulado, con holgura: nunca tensar el tubo entre dos puntos</td></tr>
+      <tr><td>Cinta de aviso</td><td>A 20 cm sobre el tubo, en todo el trazado</td></tr>
+      <tr><td>Uniones y valvulas</td><td>Electrofusion bajo tierra; roscas y valvulas en caja de registro</td></tr>
+      <tr><td>Extremos</td><td>Los ultimos 2&ndash;3 m en cada estanque, dentro de ducto o camisa</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Accesorios</h3>
+  <table>
+    <thead><tr><th>Accesorio</th><th class="num">Cant.</th><th>Funcion</th></tr></thead>
+    <tbody>
+      <tr><td>Cable de acero inoxidable 3&ndash;4 mm con prensacable y guardacabo</td><td class="num">1 juego</td><td>Suspension de la bomba</td></tr>
+      <tr><td>Viga o travesano de soporte sobre el estanque 1</td><td class="num">1</td><td>Anclaje de la suspension</td></tr>
+      <tr><td>Tramo flexible 1" reforzado, 0,5&ndash;1 m</td><td class="num">1</td><td>Desacople de vibracion</td></tr>
+      <tr><td>Adaptador PEAD 32 x 1" macho</td><td class="num">2</td><td>Bomba/tuberia y descarga al estanque 2</td></tr>
+      <tr><td>Reduccion 1 1/2" a 1"</td><td class="num">1</td><td>Conecta la descarga de 1 1/2" de la bomba con el tubo de 32 mm</td></tr>
+      <tr><td>Codo PEAD 32 PN16</td><td class="num">4</td><td>Quiebres del trazado</td></tr>
+      <tr><td>Union universal 1"</td><td class="num">2</td><td>Desmontaje de la bomba</td></tr>
+      <tr><td>Valvula de retencion 1" de cierre lento</td><td class="num">1</td><td>Protege el golpe de ariete de 2,6 bar</td></tr>
+      <tr><td>Valvula de bola 1"</td><td class="num">1</td><td>Corte en la descarga</td></tr>
+      <tr><td>Valvula de aire 1/2"</td><td class="num">1</td><td>Punto alto, junto al estanque 2</td></tr>
+      <tr><td>Manometro 0&ndash;16 bar con llave</td><td class="num">1</td><td>Control de la presion de trabajo</td></tr>
+      <tr><td>Prensaestopas o pasamuros para la tapa</td><td class="num">2</td><td>Cable electrico y tuberia</td></tr>
+      <tr><td>Interruptor de nivel (flotador o electrodo)</td><td class="num">2</td><td>Marcha en seco abajo y corte por llenado arriba</td></tr>
+    </tbody>
+  </table>
+
+  <div class="nota verde">
+    Ya <strong>no</strong> se necesita valvula de pie, ni linea de aspiracion, ni cebado: la bomba va
+    dentro del agua. Desaparece la mitad de los problemas tipicos de una instalacion de superficie.
+  </div>
+</section>
+
+<section>
+  <h2>5. Verificacion al recibir</h2>
+  <ol>
+    <li>La tuberia debe decir <code>PE 100 &middot; 32 mm &middot; PN16 &middot; SDR 11</code>; medir el espesor: 2,9 mm.</li>
+    <li>La bomba debe traer curva H&ndash;Q: comprobar que pasa por 1,44 m&sup3;/h a 80 m y que el <strong>cierre supera 72,3 m</strong>.</li>
+    <li>Placa del motor: 1,1 kW, 220 V monofasico, IP68, AISI 304.</li>
+    <li>Cable sumergible y caja partidora con proteccion termica incluidos; largo de cable suficiente.</li>
+    <li>Probar la linea a 12 bar (1,5 veces la presion de trabajo) antes de tapar la zanja.</li>
+    <li>Probar el corte por nivel bajo antes de dejar la bomba sola: una sumergible en seco se destruye en minutos.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Fuentes:</strong> Sodimac Chile (estanques Infraplast y Amerplast) y Punto Bombas (series Propumps
+  4SRM4 y LEO XRm, incluidas sus fichas tecnicas en PDF). Las imagenes se cargan desde los sitios de origen,
+  por lo que se requiere conexion a internet.</p>
+  <p><strong>Precios y stock</strong> corresponden a la revision del 2026-11-20 y cambian. Las fotos de las
+  bombas son de la serie, no necesariamente del modelo exacto. Calculo y memoria del proyecto:
+  <code>agua/MEMORIA-CALCULO.md</code>, <code>agua/DISENO-FINAL.md</code>, <code>agua/FICHA-COMPRA.md</code>
+  y <code>agua/calculos/bomba_sumergible.py</code>.</p>
+</footer>
+
+</body>
+</html>
