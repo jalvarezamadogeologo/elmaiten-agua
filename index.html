@@ -3,412 +3,1146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Maiten - Ficha de compra: estanques, bomba sumergible y tuberia</title>
+<title>El Maiten - sistema de agua</title>
 <style>
   :root{
-    --azul:#12385c; --azul2:#1d5b8f; --gris:#4a5560; --linea:#dfe4ea;
-    --fondo:#f6f8fa; --ok:#1c7c4a; --alerta:#a8321f; --suave:#eef3f8;
+    --navy:#12385c; --blue:#1d5b8f; --sky:#eaf3fa; --water:#8fc7ea;
+    --ink:#1f2933; --muted:#5b6773; --line:#dfe4ea; --bg:#f4f7fa; --card:#ffffff;
+    --ok:#1c7c4a; --okbg:#f1f9f4; --warn:#a8321f; --warnbg:#fdf3f1;
+    --amber:#9a6b00; --amberbg:#fff8e6; --soil:#e9dfcf; --grass:#7f9a54;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--fondo);color:#1f2933;
-       font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
-  header{background:var(--azul);color:#fff;padding:28px 24px 22px}
-  header h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:.2px}
-  header p{margin:2px 0;font-size:.92rem;color:#cfe0ef}
-  main{max-width:1080px;margin:0 auto;padding:24px}
-  section{background:#fff;border:1px solid var(--linea);border-radius:8px;
-          padding:20px 22px;margin-bottom:22px}
-  h2{margin:0 0 14px;font-size:1.15rem;color:var(--azul);
-     border-bottom:2px solid var(--suave);padding-bottom:8px}
-  h3{margin:18px 0 8px;font-size:1rem;color:var(--azul2)}
-  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:.9rem}
-  th,td{padding:8px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
-  th{background:var(--suave);color:var(--azul);font-weight:600}
-  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-  .card{border:1px solid var(--linea);border-radius:8px;overflow:hidden;
-        display:flex;flex-direction:column;background:#fff}
-  .card .foto{background:#fff;height:200px;display:flex;align-items:center;justify-content:center;
-              border-bottom:1px solid var(--linea);padding:10px}
-  .card .foto img{max-width:100%;max-height:180px;object-fit:contain}
-  .card .cuerpo{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
-  .card h4{margin:0;font-size:.98rem;color:var(--azul)}
-  .card .marca{font-size:.78rem;color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
-  .card ul{margin:6px 0 0;padding-left:18px;font-size:.85rem;color:#33414d}
-  .card a{font-size:.82rem;color:var(--azul2)}
-  .precio{font-weight:600;color:#1f2933}
-  .tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:10px;
-       background:var(--suave);color:var(--azul);margin-right:6px}
-  .tag.ok{background:#e3f3e9;color:var(--ok)}
-  .tag.alerta{background:#fbe9e6;color:var(--alerta)}
-  .nota{background:#fffdf5;border-left:4px solid #e2b53c;padding:10px 14px;
-        font-size:.87rem;margin:12px 0;border-radius:0 6px 6px 0}
-  .nota.roja{background:#fdf2f0;border-left-color:var(--alerta)}
-  .nota.verde{background:#f1f8f4;border-left-color:var(--ok)}
-  code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:.85em}
-  .dos{display:grid;gap:18px;grid-template-columns:1fr 1fr}
-  @media (max-width:760px){.dos{grid-template-columns:1fr}}
-  footer{max-width:1080px;margin:0 auto 40px;padding:0 24px;font-size:.8rem;color:var(--gris)}
-  footer a{color:var(--azul2)}
-  @media print{
-    body{background:#fff}
-    section{break-inside:avoid;border-color:#bbb}
-    header{background:#fff;color:#000;border-bottom:2px solid #000}
-    header p{color:#333}
-    .card{break-inside:avoid}
+  html{scroll-behavior:smooth}
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{color:var(--navy);line-height:1.25}
+  h1{font-size:1.65rem;margin:4px 0 8px;letter-spacing:.1px}
+  h2{font-size:1.15rem;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--sky)}
+  h3{font-size:1rem;margin:16px 0 8px;color:var(--blue)}
+  p{margin:8px 0}
+  a{color:var(--blue)}
+  .hero{background:linear-gradient(135deg,#0f2d4a 0%,#164a76 100%);color:#fff;padding:26px 0 0}
+  .hero .eyebrow{margin:0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#b9d4ea}
+  .hero h1{color:#fff;margin:6px 0 8px}
+  .hero .lead{margin:0;max-width:860px;color:#d6e6f4;font-size:.95rem}
+  .tabs{display:flex;gap:8px;margin-top:22px}
+  .tab{appearance:none;border:0;cursor:pointer;padding:10px 22px;border-radius:10px 10px 0 0;
+       background:rgba(255,255,255,.13);color:#dcebf8;font-size:.95rem;font-weight:600;
+       font-family:inherit;transition:background .15s}
+  .tab:hover{background:rgba(255,255,255,.24)}
+  .tab.active{background:var(--bg);color:var(--navy)}
+  main{padding-top:24px;padding-bottom:20px}
+  .tabpanel{display:none}
+  .tabpanel.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+        padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(18,56,92,.04)}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .card-head h2{margin-bottom:0;border-bottom:0;padding-bottom:0}
+  .kicker{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .hint{font-size:.8rem;color:var(--muted);margin:0}
+  .note{font-size:.82rem;color:var(--muted)}
+  .scenario-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .sc-seg{display:inline-flex;border:1px solid #cbd8e6;border-radius:10px;background:var(--sky);padding:3px;gap:3px}
+  .seg-btn{appearance:none;border:0;background:transparent;border-radius:8px;padding:8px 14px;
+           font:inherit;font-size:.88rem;font-weight:600;color:var(--blue);cursor:pointer}
+  .seg-btn small{font-weight:400;color:var(--muted)}
+  .seg-btn.active{background:var(--navy);color:#fff}
+  .seg-btn.active small{color:#cfe0ef}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  .kpi{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:13px 16px}
+  .kpi-label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+  .kpi-val{display:block;font-size:1.3rem;font-weight:700;color:var(--navy);margin:2px 0}
+  .kpi-sub{display:block;font-size:.76rem;color:var(--muted)}
+  .fig{padding:12px 14px 10px}
+  .fig svg{display:block;width:100%;height:auto;border-radius:8px}
+  figcaption{font-size:.78rem;color:var(--muted);padding:6px 4px 0}
+  .svg-title{font:700 15px "Segoe UI",Arial,sans-serif;fill:#12385c}
+  .svg-sub{font:12px "Segoe UI",Arial,sans-serif;fill:#4a5560}
+  .svg-small{font:11px "Segoe UI",Arial,sans-serif;fill:#5b6773}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--sky);color:var(--navy);font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr.active{background:#f0f7fd}
+  tbody tr.active td:first-child{box-shadow:inset 3px 0 0 var(--navy)}
+  .kw td:first-child{color:var(--muted);width:52%}
+  .kw td:last-child{font-weight:600;color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;vertical-align:baseline}
+  .badge.ok{background:var(--okbg);color:var(--ok);border:1px solid #bfe0cc}
+  .badge.warn{background:var(--warnbg);color:var(--warn);border:1px solid #e7c3ba}
+  .callout{background:var(--amberbg);border-left:4px solid #e2b53c;padding:10px 14px;border-radius:0 8px 8px 0;font-size:.86rem;margin:12px 0}
+  .okbox{background:var(--okbg);border-left:4px solid var(--ok);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.86rem;margin:12px 0}
+  ul.clean{margin:8px 0 4px 20px;padding:0}
+  ul.clean li{margin:4px 0}
+  .grid-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .grid-cards .card{margin-bottom:0}
+  /* --- calculadora --- */
+  .calc-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .calc-toolbar h2{margin-bottom:4px;border-bottom:0;padding-bottom:0}
+  .presets{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{appearance:none;border:1px solid var(--blue);background:var(--sky);color:var(--navy);
+       border-radius:8px;padding:7px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+  .btn:hover{background:#dcecf7}
+  .btn.ghost{background:#fff;border-color:#cbd8e6;color:var(--blue)}
+  .calc-layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start}
+  .inputs-panel h2{margin-bottom:10px}
+  fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 2px}
+  fieldset:first-of-type{border-top:0;padding-top:0}
+  legend{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);
+         font-weight:700;padding:0}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:8px}
+  .fgrid.three{grid-template-columns:1fr 1fr 1fr}
+  .fgrid label{display:flex;flex-direction:column;gap:2px;font-size:.73rem;color:var(--muted)}
+  .fgrid label.full{grid-column:1 / -1}
+  .fgrid input,.fgrid select{width:100%;padding:5px 7px;border:1px solid var(--line);border-radius:6px;
+       font-family:inherit;font-size:.86rem;color:var(--ink);background:#fff}
+  .fgrid input:focus,.fgrid select:focus{outline:2px solid #9cc3e6;outline-offset:-1px}
+  .calc-main{min-width:0}
+  .calc-diagram-wrap{position:relative;width:100%;aspect-ratio:1120 / 560;margin-top:4px}
+  .calc-diagram-wrap svg{display:block;width:100%;height:100%;border-radius:8px}
+  .dg-field{position:absolute;display:block;
+            background:rgba(255,255,255,.95);border:1px solid #b9d2e8;border-radius:8px;
+            padding:5px 7px;color:var(--navy);font-size:11px;line-height:1.55;
+            box-shadow:0 2px 8px rgba(18,56,92,.12)}
+  .dg-field b{font-weight:700}
+  .dg-field input{width:48px;padding:2px 4px;border:1px solid #8eb9dd;border-radius:4px;
+                  background:#f5fbff;color:var(--navy);font:inherit;font-weight:700;text-align:right;
+                  vertical-align:middle}
+  .dg-field select{padding:2px 3px;border:1px solid #8eb9dd;border-radius:4px;background:#f5fbff;
+                   color:var(--navy);font:inherit;vertical-align:middle}
+  .dg-field .sep{color:#8a97a4}
+  .dg-badge{position:absolute;background:rgba(255,255,255,.94);border:1px solid #bfe0cc;color:var(--ok);
+            border-radius:999px;padding:4px 12px;font-size:11px;font-weight:700;
+            box-shadow:0 2px 6px rgba(18,56,92,.08)}
+  .verdicts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .chip{font-size:.76rem;padding:4px 10px;border-radius:999px;border:1px solid #bfe0cc;background:var(--okbg);color:var(--ok);font-weight:600}
+  .chip.no{border-color:#e7c3ba;background:var(--warnbg);color:var(--warn)}
+  .kpis.small{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .kpis.small .kpi{padding:9px 12px;border-top-width:3px}
+  .kpis.small .kpi-val{font-size:1.12rem}
+  .resgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .resgrid .card{margin-bottom:0;padding:16px 18px}
+  .resgrid + .card{margin-top:18px}
+  .resgrid .kw td{padding:6px 8px}
+  #grafico{display:block;width:100%;height:auto;margin-top:4px}
+  footer{font-size:.78rem;color:var(--muted);padding-bottom:30px}
+  @media (max-width:980px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .calc-layout{grid-template-columns:1fr}
+    .grid-cards{grid-template-columns:1fr}
+    .dg-field{font-size:9.5px;padding:3px 5px;gap:1px 3px}
+    .dg-field input{width:40px;padding:1px 3px}
+    .dg-badge{font-size:9px;padding:2px 7px}
+  }
+  @media (max-width:700px){
+    .wrap{padding:0 14px}
+    h1{font-size:1.35rem}
+    .grid2,.resgrid{grid-template-columns:1fr}
+    .kpis.small{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{padding:16px 14px}
+    .kpis .kpi-val{font-size:1.12rem}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>El Maiten &middot; ficha de compra</h1>
-  <p>Estanques, bomba sumergible y tuberia de impulsion &mdash; sector El Maiten, comuna de Navidad, region de O'Higgins</p>
-  <p>Predio de 2,83 ha &middot; desnivel de la linea 70,28 m &middot; version 2026-11-20 (bomba sumergible)</p>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">El Maiten &middot; red de agua &middot; version 2026-12-18</p>
+    <h1>Sistema de agua: pozo, estanques y linea de impulsion</h1>
+    <p class="lead">Pozo profundo existente &rarr; estanque inferior en superficie (cota 0) &rarr; bomba de superficie &rarr; 250 m de PEAD &rarr; estanque superior enterrado junto a la casa &rarr; red de la casa.</p>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="Secciones">
+    <button class="tab active" id="tab-btn-diseno" role="tab" aria-selected="true" aria-controls="panel-diseno" data-tab="diseno">Diseño</button>
+    <button class="tab" id="tab-btn-calc" role="tab" aria-selected="false" aria-controls="panel-calc" data-tab="calc">Calculadora</button>
+  </nav>
 </header>
 
-<main>
+<main class="wrap">
 
-<section>
-  <h2>1. Cuadro de resumen del sistema</h2>
-  <table>
-    <thead>
-      <tr><th>Componente</th><th>Especificacion</th><th class="num">Cifra de control</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Estanque 1</strong><br><span class="marca">abajo, con la bomba adentro</span></td>
-        <td>5.000 L, PEAD vertical, opaco, grado alimenticio, con flotador de llenado desde el pozo</td>
-        <td class="num">3.880 L utiles</td>
-      </tr>
-      <tr>
-        <td><strong>Estanque 2</strong><br><span class="marca">arriba, alimenta la casa</span></td>
-        <td>2.400 L (o 2.500 L), PEAD vertical, opaco, sobre plataforma, con interruptor de nivel</td>
-        <td class="num">2.293 L utiles</td>
-      </tr>
-      <tr>
-        <td><strong>Bomba</strong></td>
-        <td><strong>Sumergible de 4"</strong>, 1,1 kW (1,5 HP), 220 V, descarga 1 1/2", colgada dentro del estanque 1</td>
-        <td class="num">1,9 m&sup3;/h a 84 m<br>~19 min/dia</td>
-      </tr>
-      <tr>
-        <td><strong>Tuberia</strong></td>
-        <td>PEAD PE 100, 32 mm PN16 (SDR 11), pared 2,9 mm, ID 26,2 mm, 266 m</td>
-        <td class="num">v = 0,98 m/s<br>hf = 11,8 m</td>
-      </tr>
-      <tr>
-        <td><strong>Instalacion</strong></td>
-        <td>Tuberia enterrada 0,6&ndash;0,8 m; bomba suspendida con cable de acero inoxidable</td>
-        <td class="num">8,4 bar<br>11,8 bar con ariete</td>
-      </tr>
-      <tr>
-        <td><strong>Consumo electrico</strong></td>
-        <td>0,51 kWh/m&sup3;</td>
-        <td class="num">~110 kWh/ano</td>
-      </tr>
-      <tr>
-        <td><strong>Reserva</strong></td>
-        <td>6.173 L utiles entre ambos estanques</td>
-        <td class="num">10,3 dias<br>3,8 solo el superior</td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="nota">
-    El equipo lo dimensiona la demanda de la casa (4 personas, 1 semana, 150 L/persona/dia = 4,2 m&sup3;),
-    no el tamano de los estanques. La bomba va sumergida dentro del estanque 1: no hay aspiracion, ni
-    cebado, ni valvula de pie.
-  </div>
-</section>
+<!-- ============================================================ DISEÑO -->
+<section id="panel-diseno" class="tabpanel active" role="tabpanel" aria-labelledby="tab-btn-diseno">
 
-<section>
-  <h2>2. Estanques</h2>
-  <p>Se compran como equipo de linea, sin encargo. Las capacidades que interesan son <strong>5.000 L</strong>
-  (inferior) y <strong>2.400 L</strong> (superior: en el retail chileno el tamano es 2.400, no 2.500).</p>
-
-  <div class="grid">
-
-    <div class="card">
-      <div class="foto"><img src="https://media.falabella.com/sodimacCL/2777509_01/public"
-           alt="Estanque vertical de polietileno 5000 litros INFRAPLAST"></div>
-      <div class="cuerpo">
-        <span class="marca">Infraplast &middot; Sodimac</span>
-        <h4>Estanque vertical polietileno 5.000 L</h4>
-        <div><span class="tag ok">estanque 1</span></div>
-        <ul>
-          <li>178 cm de diametro x 230 cm de alto</li>
-          <li>Polietileno gris, 100 % virgen</li>
-          <li>Precio de referencia: <span class="precio">$446.890</span></li>
-          <li>Sin stock al momento de la revision: confirmar</li>
-        </ul>
-        <a href="https://www.sodimac.cl/sodimac-cl/articulo/110251214/estanque-vertical-polietileno-5000-l/110251219" target="_blank" rel="noopener">Ver ficha del producto</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="foto"><img src="https://media.falabella.com/sodimacCL/6319262_001/w=1200,h=1200,fit=cover"
-           alt="Estanque Vertical Estandar 5500 L Amerplast"></div>
-      <div class="cuerpo">
-        <span class="marca">Amerplast &middot; Sodimac</span>
-        <h4>Estanque Vertical Estandar 5.500 L</h4>
-        <div><span class="tag">alternativa estanque 1</span></div>
-        <ul>
-          <li>245 cm de diametro x 120 cm de alto (bajo y ancho)</li>
-          <li>Apto agua potable, superficie o torre</li>
-          <li>No incluye salida ni flotador</li>
-          <li>Precio: consultar en tienda</li>
-        </ul>
-        <a href="https://www.sodimac.cl/sodimac-cl/articulo/110244145/Estanque-Vertical-Estandar-5500-L/110244153" target="_blank" rel="noopener">Ver ficha del producto</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="foto"><img src="https://media.falabella.com/sodimacCL/68527_01/w=1200,h=1200,fit=cover"
-           alt="Estanque vertical de polietileno 2400 litros INFRAPLAST"></div>
-      <div class="cuerpo">
-        <span class="marca">Infraplast &middot; Sodimac</span>
-        <h4>Estanque vertical polietileno 2.400 L</h4>
-        <div><span class="tag ok">estanque 2</span></div>
-        <ul>
-          <li>165 cm de diametro x 155 cm de alto</li>
-          <li>Polietileno, garantia 6 meses</li>
-          <li>Precio de referencia: <span class="precio">$150.990</span></li>
-          <li>Agotado en la revision: revisar disponibilidad</li>
-        </ul>
-        <a href="https://www.sodimac.cl/sodimac-cl/articulo/110559663/Estanque-vertical-polietileno-2400-l/110559664" target="_blank" rel="noopener">Ver ficha del producto</a>
-      </div>
-    </div>
-
-  </div>
-
-  <h3>Antes de comprar un estanque</h3>
-  <table>
-    <thead><tr><th>Criterio</th><th>Que exigir</th></tr></thead>
-    <tbody>
-      <tr><td>Material</td><td>Polietileno virgen grado alimenticio, <strong>opaco</strong> (los translucidos crían algas)</td></tr>
-      <tr><td>Tapa y accesorios</td><td>Tapa con escotilla, respiro con malla y rebalse</td></tr>
-      <tr><td>Resistencia UV</td><td>Negro o azul con proteccion UV; si queda a la intemperie, a la sombra</td></tr>
-      <tr><td>Peso lleno</td><td>5.000 L &asymp; 5,5 t; 2.400 L &asymp; 2,7 t: plataforma o anillo de hormigon nivelado</td></tr>
-      <tr><td>Acceso</td><td>Diametros de 1,65 a 2,45 m: verificar que el camion y la ladera lo permitan</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>3. Bomba sumergible colgada en el estanque 1</h2>
-
-  <div class="dos">
+  <div class="card scenario-bar">
     <div>
-      <h3>Punto de trabajo</h3>
+      <span class="kicker">Escenario de estanques</span>
+      <div class="sc-seg" role="group" aria-label="Elegir escenario de estanques">
+        <button type="button" class="seg-btn active" data-esc="A">A &middot; 5.000 + 2.400 L</button>
+        <button type="button" class="seg-btn" data-esc="B">B &middot; 3.400 + 1.200 L <small>(comercial)</small></button>
+      </div>
+    </div>
+    <p class="hint" id="esc-hint" style="max-width:480px"></p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <span class="kpi-label">Demanda</span>
+      <span class="kpi-val">600 L/dia</span>
+      <span class="kpi-sub">4 personas &times; 150 L/persona/dia</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Reserva util</span>
+      <span class="kpi-val" id="kpi-reserva">6.422 L</span>
+      <span class="kpi-sub" id="kpi-reserva-sub">10,7 dias &middot; escenario A</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Bombeo</span>
+      <span class="kpi-val">0,50 L/s &middot; 82,4 m</span>
+      <span class="kpi-sub">PEAD 32 PN16 &middot; 250 m &middot; 70 m de desnivel</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Energia</span>
+      <span class="kpi-val">99 kWh/ano</span>
+      <span class="kpi-sub">0,45 kWh/m&sup3;</span>
+    </div>
+  </div>
+
+  <figure class="card fig">
+    <svg id="svg-diseno" viewBox="0 0 1120 560" role="img" aria-label="Esquema del sistema de agua: pozo profundo, estanque inferior en superficie, bomba, linea de 250 m y 70 m de desnivel, estanque superior enterrado junto a la casa">
+      <defs>
+        <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f7fbff"/>
+          <stop offset="100%" stop-color="#e8f2fa"/>
+        </linearGradient>
+        <linearGradient id="waterA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b7dcf3"/>
+          <stop offset="100%" stop-color="#7fc0e8"/>
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="1120" height="560" rx="14" fill="url(#skyA)"/>
+      <!-- terreno -->
+      <path d="M0,445 L360,445 L770,205 L1120,205 L1120,560 L0,560 Z" fill="#e9dfcf"/>
+      <path d="M0,445 L360,445 L770,205 L1120,205" fill="none" stroke="#7f9a54" stroke-width="4" stroke-linecap="round"/>
+      <!-- pozo -->
+      <rect x="66" y="445" width="28" height="100" rx="3" fill="#ffffff" stroke="#12385c" stroke-width="2.5"/>
+      <rect x="69" y="505" width="22" height="37" fill="#9fd0ee"/>
+      <rect x="72" y="527" width="16" height="14" rx="3" fill="#1d5b8f"/>
+      <path d="M80,520 L80,350 L166,350" fill="none" stroke="#1d5b8f" stroke-width="3" stroke-linecap="round"/>
+      <g>
+        <rect x="20" y="18" width="278" height="64" rx="10" fill="#ffffff" fill-opacity=".92" stroke="#dfe4ea"/>
+        <text x="32" y="39" class="svg-title">Pozo profundo existente</text>
+        <text x="32" y="56" class="svg-sub">90 m de profundidad &middot; espejo de agua a 60 m</text>
+        <text x="32" y="72" class="svg-sub">bomba ya instalada</text>
+      </g>
+      <!-- estanque 1 -->
+      <rect x="165" y="335" width="125" height="107" rx="8" fill="#f1f9fe" stroke="#12385c" stroke-width="3"/>
+      <rect id="e1-water" x="171" y="356" width="113" height="80" rx="4" fill="url(#waterA)"/>
+      <line x1="165" y1="438" x2="290" y2="438" stroke="#8a97a4" stroke-width="1" stroke-dasharray="3 3"/>
+      <text id="e1-title" x="227" y="301" text-anchor="middle" class="svg-title">Estanque 1 &middot; 5.000 L</text>
+      <text id="e1-sub" x="227" y="319" text-anchor="middle" class="svg-sub">cota 0 &middot; 4.129 L utiles</text>
+      <text id="e1-dim" x="227" y="459" text-anchor="middle" class="svg-sub">&Oslash; 1,78 m &middot; muerto 871 L</text>
+      <!-- succion y bomba -->
+      <line x1="290" y1="427" x2="327" y2="433" stroke="#1d5b8f" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="340" cy="432" r="13" fill="#1d5b8f" stroke="#fff" stroke-width="2"/>
+      <circle cx="340" cy="432" r="5" fill="#fff"/>
+      <rect x="300" y="460" width="298" height="44" rx="8" fill="#ffffff" fill-opacity=".92" stroke="#dfe4ea"/>
+      <text x="312" y="478" class="svg-title" style="font-size:13px">Bomba de superficie</text>
+      <text x="312" y="495" class="svg-sub">0,50 L/s &middot; 1,1-1,5 kW &middot; fuera del estanque</text>
+      <!-- impulsion de 250 m -->
+      <path d="M355,425 L790,185 L835,196" fill="none" stroke="#1d5b8f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g>
+        <rect x="450" y="150" width="255" height="72" rx="10" fill="#ffffff" stroke="#dfe4ea"/>
+        <text x="465" y="173" class="svg-title">PEAD 32 PN16 &middot; 250 m</text>
+        <text x="465" y="191" class="svg-sub">v 0,93 m/s &middot; hf 10,4 m</text>
+        <text x="465" y="208" class="svg-sub">H = 82,4 m &middot; SDR 11 &middot; ID 26,2 mm</text>
+      </g>
+      <!-- desnivel 70 m -->
+      <line x1="600" y1="445" x2="695" y2="445" stroke="#8a97a4" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <line x1="660" y1="205" x2="735" y2="205" stroke="#8a97a4" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <line x1="690" y1="210" x2="690" y2="440" stroke="#12385c" stroke-width="1.6" marker-start="url(#arrowUp)" marker-end="url(#arrowDown)"/>
+      <defs>
+        <marker id="arrowUp" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M4,7 L1,1 L7,1 Z" fill="#12385c"/>
+        </marker>
+        <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M4,1 L1,7 L7,7 Z" fill="#12385c"/>
+        </marker>
+      </defs>
+      <rect x="622" y="300" width="118" height="36" rx="8" fill="#ffffff" stroke="#dfe4ea"/>
+      <text x="681" y="323" text-anchor="middle" class="svg-title" style="font-size:14px">Desnivel 70 m</text>
+      <!-- estanque 2 enterrado junto a la casa -->
+      <rect x="790" y="205" width="115" height="64" rx="10" fill="#dcecf7" stroke="#12385c" stroke-width="3"/>
+      <rect id="e2-water" x="795" y="210" width="105" height="54" rx="6" fill="url(#waterA)"/>
+      <rect x="832" y="197" width="30" height="10" rx="3" fill="#6d7c8a"/>
+      <text id="e2-title" x="840" y="104" text-anchor="middle" class="svg-title">Estanque 2 &middot; 2.400 L</text>
+      <text x="840" y="122" text-anchor="middle" class="svg-sub">enterrado, junto a la casa &middot; cota 70 m</text>
+      <text id="svg-e2-util" x="840" y="139" text-anchor="middle" class="svg-sub">2.293 L utiles &middot; residuo 5 cm</text>
+      <!-- casa -->
+      <rect x="930" y="120" width="160" height="85" fill="#ffffff" stroke="#12385c" stroke-width="3"/>
+      <path d="M920,120 L1010,68 L1100,120 Z" fill="#12385c"/>
+      <rect x="995" y="155" width="30" height="50" fill="#dcecf7" stroke="#12385c" stroke-width="2"/>
+      <rect x="947" y="140" width="24" height="24" fill="#dcecf7" stroke="#12385c" stroke-width="2"/>
+      <rect x="1049" y="140" width="24" height="24" fill="#dcecf7" stroke="#12385c" stroke-width="2"/>
+      <text x="1010" y="56" text-anchor="middle" class="svg-title">Casa</text>
+      <line x1="905" y1="235" x2="930" y2="235" stroke="#1d5b8f" stroke-width="3"/>
+      <text x="925" y="230" class="svg-sub">Bomba con presostato</text>
+      <text x="925" y="246" class="svg-sub">(existente) &rarr; red de la casa</text>
+    </svg>
+    <figcaption>El agua sube desde el pozo al estanque inferior (cota 0), se impulsa 70 m por 250 m de tuberia enterrada y llega al estanque superior enterrado al lado de la casa (2.400 L en A; 1.200 L en B). La bomba de la casa aspira de ese estanque. Esquema sin escala vertical; el pozo y la linea se muestran simplificados.</figcaption>
+  </figure>
+
+  <div class="card">
+    <h2>Los dos escenarios</h2>
+    <p>La linea de impulsion, la bomba y la casa son las mismas. Cambian los estanques: A usa 5.000 L abajo + 2.400 L arriba; B usa 3.400 L abajo + 1.200 L arriba. El escenario B ya no alcanza la semana de diseno.</p>
+    <div class="table-wrap">
       <table>
+        <thead>
+          <tr>
+            <th>Escenario</th><th class="num">Estanque 1</th><th class="num">Estanque 2</th>
+            <th class="num">Utiles (E1 + E2)</th><th class="num">Autonomia</th><th class="num">Margen sobre 7 dias</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><td>Caudal de diseno</td><td class="num">1,44 m&sup3;/h (0,40 L/s)</td></tr>
-          <tr><td>Altura manometrica</td><td class="num">79,7 m</td></tr>
-          <tr><td>Desnivel estatico</td><td class="num">70,28 m</td></tr>
-          <tr><td>Friccion (253 m, PEAD 32)</td><td class="num">7,22 m</td></tr>
-          <tr><td>Perdidas menores</td><td class="num">0,20 m</td></tr>
-          <tr><td>Residual en la descarga</td><td class="num">2,0 m</td></tr>
-          <tr><td>Potencia hidraulica</td><td class="num">0,31 kW</td></tr>
+          <tr data-row="A" class="active">
+            <td><strong>A</strong> &middot; 5.000 + 2.400 L</td>
+            <td class="num">5.000 L (&Oslash; 1,78 m)</td><td class="num">2.400 L (&Oslash; 1,65 m)</td>
+            <td class="num">4.129 + 2.293 = <strong>6.422 L</strong></td>
+            <td class="num"><strong>10,7 dias</strong></td><td class="num">+3,7 dias</td>
+          </tr>
+          <tr data-row="B">
+            <td><strong>B</strong> &middot; 3.400 L <small>(comercial)</small> + 1.200 L</td>
+            <td class="num">3.400 L (&Oslash; 2,00 m)</td><td class="num">1.200 L (&Oslash; 0,92 m)</td>
+            <td class="num">2.300 + 1.167 = <strong>3.467 L</strong></td>
+            <td class="num"><strong>5,8 dias</strong></td><td class="num"><span class="badge warn">-1,2 dias &middot; no cumple</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <div>
-      <h3>Curva que debe cumplir</h3>
-      <table>
-        <thead><tr><th>Caudal</th><th class="num">Altura requerida</th></tr></thead>
+    <p class="note" style="margin-top:12px">El escenario B usa el <strong>Estanque Vertical Estandar 3.400 L</strong> (Amerplast; Sodimac/Construmart, revisado el 2026-12-18), el comercial mas cercano a 3.500 L, y un <strong>estanque superior de 1.200 L para enterrar</strong> (referencia horizontal: 1.790 mm de largo x &Oslash; 920 mm; Multienvases/Adrien, revisado 2026-12-18). Con el estanque superior de 1.200 L la reserva util baja a 3.467 L y la autonomia a <strong>5,8 dias</strong>: <span class="badge warn">el escenario B no cumple los 7 dias</span> (le faltan 1,2 dias). Para cumplir la semana con el estanque 1 de 3.400 L hay que volver al estanque superior de 2.400 L (7,7 dias) o agrandar el estanque inferior. El muerto del E2 se calculo con el modelo simplificado &pi;/4 D&sup2; x 5 cm.</p>
+  </div>
+
+  <div class="grid-cards">
+    <div class="card">
+      <h2>Demanda y fuente</h2>
+      <table class="kw">
         <tbody>
-          <tr><td>0</td><td class="num">72,3 m</td></tr>
-          <tr><td>0,72 m&sup3;/h</td><td class="num">74,5 m</td></tr>
-          <tr><td>1,08 m&sup3;/h</td><td class="num">76,7 m</td></tr>
-          <tr><td><strong>1,44 m&sup3;/h</strong></td><td class="num"><strong>79,7 m</strong></td></tr>
-          <tr><td>1,80 m&sup3;/h</td><td class="num">83,3 m</td></tr>
-          <tr><td>2,16 m&sup3;/h</td><td class="num">87,6 m</td></tr>
+          <tr><td>Pozo profundo existente</td><td>90 m de profundidad; espejo de agua a 60 m; bomba ya instalada</td></tr>
+          <tr><td>Descarga del pozo</td><td>estanque 1 en superficie (cota 0), con flotador de llenado</td></tr>
+          <tr><td>Caudal medio exigido a la fuente</td><td>0,007 L/s (25 L/h)</td></tr>
+          <tr><td>Demanda de diseno</td><td>4 personas &times; 150 L/persona/dia = 600 L/dia</td></tr>
+          <tr><td>Demanda semanal</td><td>4.200 L/semana (7 dias)</td></tr>
+          <tr><td>Estanque 2</td><td>A: 2.400 L (2.293 L utiles) &middot; B: 1.200 L (1.167 L utiles); enterrado junto a la casa, cota 70 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Tuberia de impulsion</h2>
+      <table class="kw">
+        <tbody>
+          <tr><td>Material y diametro</td><td>PEAD PE 100, 32 mm exterior, PN16 (SDR 11); ID 26,2 mm</td></tr>
+          <tr><td>Largo</td><td>250 m medidos; comprar 263 m (+5 %)</td></tr>
+          <tr><td>Caudal y velocidad</td><td>0,50 L/s (1,8 m&sup3;/h); 0,93 m/s</td></tr>
+          <tr><td>Perdida</td><td>10,4 m (10,25 de friccion + 0,20 de accesorios)</td></tr>
+          <tr><td>Altura manometrica</td><td>82,4 m = 70 + 10,4 + 2,0</td></tr>
+          <tr><td>Presion</td><td>8,1 bar de trabajo; 9,7 con el cierre; 12,7 con ariete</td></tr>
+          <tr><td>Prueba antes de tapar</td><td>12 bar durante 15 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Bomba y operacion</h2>
+      <table class="kw">
+        <tbody>
+          <tr><td>Punto de trabajo</td><td>0,50 L/s a 82,4 m</td></tr>
+          <tr><td>Tipo y potencia</td><td>multicelular de superficie; 1,1-1,5 kW (eje 0,73 kW)</td></tr>
+          <tr><td>Cierre requerido</td><td>100-110 m (NPSHr &le; 4 m; cuerpo para 10 bar)</td></tr>
+          <tr><td>Candidato verificado</td><td>Franklin 3MH-9 (3FMH9B, 2 hp): cierre 101 m; cruza en 0,56 L/s a 85,2 m (71 min)</td></tr>
+          <tr><td>Llenado del estanque 2</td><td>80 min en A (2.400 L) &middot; 40 min en B (1.200 L) a 0,50 L/s</td></tr>
+          <tr><td>Marcha</td><td>20 min/dia; 1 ciclo cada 2 dias (40 min, banda 1.200 L)</td></tr>
+          <tr><td>Energia</td><td>0,45 kWh/m&sup3; &rarr; 99 kWh/ano</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Succion y cota de parada</h2>
+      <table class="kw">
+        <tbody>
+          <tr><td>Toma</td><td>pasamuros de fondo a 0,10 m de la base, con colador</td></tr>
+          <tr><td>Bomba</td><td>al pie del estanque 1, fuera del agua; impulsor a ~0,25 m</td></tr>
+          <tr><td>Nivel de parada</td><td>0,35 m sobre la base (mantiene carter y linea llenos)</td></tr>
+          <tr><td>Valvula de pie</td><td>no hace falta con la parada a 0,35 m</td></tr>
+          <tr><td>Linea de succion</td><td>PEAD 40 (ID 32,7), 3-4 m, subiendo 1-2 % hacia la bomba</td></tr>
+          <tr><td>NPSH disponible</td><td>~10 m (NPSHr tipico 2-4 m: no es restriccion)</td></tr>
+          <tr><td>Si se vacia mas abajo</td><td>bajo 0,25 m: valvula de pie y recebar a mano</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <div class="nota roja">
-    <strong>El requisito duro es el cierre: la bomba tiene que dar mas de 72,3 m a caudal cero.</strong>
-    Cualquier equipo con altura de cierre menor no puede llenar el estanque alto, por chico que sea el
-    caudal. En la serie Propumps eso descarta los modelos de 0,55 y 0,75 kW.
+  <div class="card">
+    <h2>Por que 32 mm y 0,50 L/s</h2>
+    <p>La linea tiene tres criterios de seleccion: velocidad &le; 1,5 m/s, llenado del estanque superior &le; 90 min y cierre + ariete &le; 14 bar. A 0,50 L/s el PEAD 25 queda en 1,53 m/s y llega a 17,7 bar; el 40 mm baja la velocidad pero no aporta una ventaja decisiva. El 32 mm es el punto medio.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Q (L/s)</th><th class="num">PEAD</th><th class="num">v (m/s)</th><th class="num">H (m)</th><th class="num">Cierre + ariete</th><th>Cumple</th></tr></thead>
+        <tbody>
+          <tr><td>0,45</td><td class="num">32</td><td class="num">0,83</td><td class="num">80,5</td><td class="num">12,2 bar</td><td>si</td></tr>
+          <tr class="active"><td>0,50</td><td class="num">32</td><td class="num">0,93</td><td class="num">82,4</td><td class="num">12,7 bar</td><td>si</td></tr>
+          <tr><td>0,50</td><td class="num">25</td><td class="num">1,53</td><td class="num">108,4</td><td class="num">17,7 bar</td><td>no</td></tr>
+          <tr><td>0,50</td><td class="num">40</td><td class="num">0,60</td><td class="num">75,5</td><td class="num">10,8 bar</td><td>si</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><strong>2 m/s es techo, no objetivo.</strong> Aqui el 85 % de la altura es desnivel estatico (70 de 82,4 m). A 0,45 L/s tambien se cumple (89 min de llenado); se adopta 0,50 L/s porque deja mas margen sobre el limite de 90 min (80 min).</div>
   </div>
 
-  <h3>Tres alternativas</h3>
-  <p>La primera y la segunda tienen curva de fabricante verificada contra la curva del sistema de esta
-  linea. La tercera es una familia equivalente que hay que cotizar con su curva.</p>
-
-  <div class="grid">
-
-    <div class="card">
-      <div class="foto"><img src="https://puntobombas.cl/wp-content/uploads/2025/03/Bombas-sumergibles-para-pozos-de-4-pulgadas-serie-4SRM-marca-Propumps-punto-bombas.png"
-           alt="Bomba sumergible para pozo de 4 pulgadas serie 4SRM Propumps"></div>
-      <div class="cuerpo">
-        <span class="marca">Propumps &middot; 4" &middot; 4SRM4</span>
-        <h4>4SRM4/14 &mdash; 1,1 kW (1,5 HP)</h4>
-        <div><span class="tag ok">recomendada</span></div>
-        <ul>
-          <li>Descarga 1 1/2" &middot; 220 V monofasico &middot; IP68 &middot; AISI 304</li>
-          <li>Curva: 93 m a caudal 0 &middot; 84 m a 33 L/min</li>
-          <li>Punto en esta linea: <strong>1,9 m&sup3;/h a 84,4 m</strong> (0,53 L/s)</li>
-          <li>Incluye 30 m de cable y caja partidora</li>
-        </ul>
-        <a href="https://puntobombas.cl/tienda/bombas-sumergibles-para-pozos-de-4-serie-4srm-marca-propumps/" target="_blank" rel="noopener">Ficha del producto</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="foto"><img src="https://puntobombas.cl/wp-content/uploads/2025/03/Bombas-sumergibles-para-pozos-de-4-pulgadas-serie-4SRM-marca-Propumps-punto-bombas.png"
-           alt="Bomba sumergible para pozo de 4 pulgadas serie 4SRM Propumps, version de mayor potencia"></div>
-      <div class="cuerpo">
-        <span class="marca">Propumps &middot; 4" &middot; 4SRM4</span>
-        <h4>4SRM4/19 &mdash; 1,5 kW (2 HP)</h4>
-        <div><span class="tag alerta">sobredimensionada</span></div>
-        <ul>
-          <li>Descarga 1 1/2" &middot; 220 V monofasico &middot; IP68</li>
-          <li>Curva: 126 m a caudal 0 &middot; 110 m a 50 L/min</li>
-          <li>Punto en esta linea: <strong>3,36 m&sup3;/h a 106 m</strong></li>
-          <li>13 bar con ariete: al limite de PN16. Solo si se quiere margen</li>
-        </ul>
-        <a href="https://puntobombas.cl/tienda/bombas-sumergibles-para-pozos-de-4-serie-4srm-marca-propumps/" target="_blank" rel="noopener">Ficha del producto</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="foto"><img src="https://puntobombas.cl/wp-content/uploads/2024/11/Bombas-sumergibles-para-pozos-de-3p-serie-XRm-marca-LEO-punto-bombas.png"
-           alt="Bomba sumergible para pozo de 3 pulgadas serie XRm LEO"></div>
-      <div class="cuerpo">
-        <span class="marca">LEO &middot; 3" &middot; XRm</span>
-        <h4>3XRm 2/27 (1 HP) o 2/39 (1,5 HP)</h4>
-        <div><span class="tag">a cotizar con curva</span></div>
-        <ul>
-          <li>Descarga 1" &middot; 220 V &middot; AISI 304 &middot; 30 m de cable</li>
-          <li>Nominal 2 m&sup3;/h; 27 y 39 etapas respectivamente</li>
-          <li>Es la familia chica que puede superar los 72 m de cierre</li>
-          <li><strong>Pedir la curva H&ndash;Q antes de comprar</strong></li>
-        </ul>
-        <a href="https://puntobombas.cl/tienda/bombas-sumergibles-para-pozos-de-3serie-xrm-marca-leo/" target="_blank" rel="noopener">Ficha del producto</a>
-      </div>
-    </div>
-
+  <div class="card">
+    <h2>Lo que falta cerrar</h2>
+    <ul class="clean">
+      <li><strong>Modelo exacto de la bomba:</strong> confirmar precio y stock del candidato Franklin 3MH-9 o pedir curvas de LEO, Pentax y Pedrollo.</li>
+      <li><strong>Datos de la bomba del pozo</strong> (caudal y curva): solo para estimar la recuperacion del estanque 1; no cambian la linea de 250 m.</li>
+      <li><strong>Estanques enterrados de 2.400 L (A) y 1.200 L (B):</strong> cotizar aptos para enterramiento (PEAD horizontal con refuerzos, PRFV u hormigon).</li>
+      <li><strong>Compra del estanque B:</strong> confirmar stock, diametro real y precio del comercial de 3.400 L.</li>
+      <li><strong>Precios reales</strong> de tuberia y tarifa electrica (los del catalogo son supuestos).</li>
+      <li><strong>Plataformas</strong> de los estanques en ladera de 18 grados y estanque de agua de lluvia para riego (independiente).</li>
+    </ul>
   </div>
 
-  <h3>Instalacion dentro del estanque</h3>
-  <table>
-    <thead><tr><th>Punto</th><th>Especificacion</th></tr></thead>
-    <tbody>
-      <tr><td>Suspension</td><td><strong>Cable de acero inoxidable</strong> desde una viga o travesano sobre el estanque. Nunca de la tapa de polietileno ni del cable electrico</td></tr>
-      <tr><td>Altura de la boca</td><td>20&ndash;25 cm sobre el fondo</td></tr>
-      <tr><td>Nivel minimo</td><td>25 cm sobre la boca, con corte por flotador o electrodo: <strong>obligatorio</strong></td></tr>
-      <tr><td>Descarga</td><td>Tramo flexible de 0,5&ndash;1 m entre la bomba y el tubo, para desacoplar vibracion</td></tr>
-      <tr><td>Paso por la tapa</td><td>Prensaestopas o pasamuros sellado para cable y tuberia</td></tr>
-      <tr><td>Volumen muerto</td><td>~1.120 L del estanque 1 (capa de 45 cm que no se puede usar)</td></tr>
-      <tr><td>Volumen util</td><td>3.880 L abajo y 2.293 L arriba</td></tr>
-      <tr><td>Autonomia</td><td>10,3 dias con ambos llenos; 3,8 dias solo el estanque 2</td></tr>
-    </tbody>
-  </table>
-
-  <div class="nota">
-    <strong>Por que el motor baja de 1,5 kW a 1,1 kW.</strong> La bomba de superficie obligaba a un
-    motor de 1,5 kW porque las familias multicelulares no escalonan mas fino con 80 m de carga. Una
-    sumergible de pozo resuelve ese punto con 1,1 kW y entrega lo mismo, con mejor rendimiento y sin
-    aspiracion.
-  </div>
 </section>
 
-<section>
-  <h2>4. Tuberia</h2>
+<!-- ============================================================ CALCULADORA -->
+<section id="panel-calc" class="tabpanel" role="tabpanel" aria-labelledby="tab-btn-calc">
 
-  <table>
-    <thead><tr><th>Item</th><th>Especificacion</th></tr></thead>
-    <tbody>
-      <tr><td>Material</td><td>PEAD PE 100, negro con proteccion UV, grado alimenticio</td></tr>
-      <tr><td>Diametro</td><td><strong>32 mm exterior, PN16 (SDR 11)</strong>, pared 2,9 mm, diametro interior 26,2 mm</td></tr>
-      <tr><td>Cantidad</td><td><strong>266 m</strong> (253 m medidos + 5 % por curvas y empalmes)</td></tr>
-      <tr><td>Presentacion</td><td>3 rollos de 100 m (mejor que 6 de 50: menos uniones)</td></tr>
-      <tr><td>Union</td><td>Electrofusion o compresion PN16. No usar PVC ni manguera de riego</td></tr>
-      <tr><td>Presion de trabajo</td><td>7,8 bar estaticos &middot; 10,4 bar con golpe de ariete &rarr; <strong>PN10 no alcanza</strong></td></tr>
-      <tr><td>Velocidad y perdida</td><td>0,74 m/s &middot; 7,22 m de friccion en 253 m</td></tr>
-    </tbody>
-  </table>
-
-  <div class="nota roja">
-    <strong>No es manguera.</strong> Las mangueras de riego del mismo diametro exterior tienen pared de
-    1,5&ndash;2 mm (PN4 o PN6) y no soportan los 7,8 bar. Al recibir, verificar el marcado
-    <code>PE 100 &middot; 32 mm &middot; PN16 &middot; SDR 11</code> y medir los 2,9 mm de pared.
+  <div class="card calc-toolbar">
+    <div>
+      <h2>Calculadora del sistema</h2>
+      <p class="note">Edita los campos azules del esquema o la tabla de entrada: los dos lados comparten los mismos valores y todo se recalcula al instante. Modelo simplificado de <code>calculos/diseno.py</code>.</p>
+    </div>
+    <div class="presets">
+      <button type="button" class="btn" data-preset="A">Cargar escenario A</button>
+      <button type="button" class="btn" data-preset="B">Cargar escenario B</button>
+      <button type="button" class="btn ghost" id="reset-calc">Restablecer</button>
+    </div>
   </div>
 
-  <h3>Enterrada, no al sol</h3>
-  <table>
-    <thead><tr><th>Motivo</th><th>Efecto medible</th></tr></thead>
-    <tbody>
-      <tr><td>Radiacion UV</td><td>El PEAD al sol se fisura y pierde resistencia; la garantia vale enterrado</td></tr>
-      <tr><td>Temperatura</td><td>Con agua estancada al sol el tubo pasa los 40&ndash;50 &deg;C y el PN16 baja a ~12 bar o menos: se pierde el margen frente a los 10,4 bar de ariete</td></tr>
-      <tr><td>Dilatacion</td><td>0,2 mm por metro y por grado: con 25 &deg;C de variacion, 253 m se mueven ~1,3 m</td></tr>
-      <tr><td>Danos</td><td>Animales, cortadora, vehiculos, vandalismo</td></tr>
-    </tbody>
-  </table>
+  <div class="calc-layout">
+    <aside class="card inputs-panel">
+      <h2>Tabla de entrada</h2>
 
-  <table>
-    <thead><tr><th>Punto de instalacion</th><th>Especificacion</th></tr></thead>
-    <tbody>
-      <tr><td>Tapada</td><td>0,6&ndash;0,8 m (minimo 0,5 m); 1,0 m bajo cruce de vehiculos</td></tr>
-      <tr><td>Cama</td><td>10 cm de arena bajo el tubo y 20 cm sobre el, sin piedras</td></tr>
-      <tr><td>Tendido</td><td>Ondulado, con holgura: nunca tensar el tubo entre dos puntos</td></tr>
-      <tr><td>Cinta de aviso</td><td>A 20 cm sobre el tubo, en todo el trazado</td></tr>
-      <tr><td>Uniones y valvulas</td><td>Electrofusion bajo tierra; roscas y valvulas en caja de registro</td></tr>
-      <tr><td>Extremos</td><td>Los ultimos 2&ndash;3 m en cada estanque, dentro de ducto o camisa</td></tr>
-    </tbody>
-  </table>
+      <fieldset>
+        <legend>Geometria y perdidas</legend>
+        <div class="fgrid">
+          <label>Largo L (m)<input type="number" data-key="largo" value="250" step="1" min="1"></label>
+          <label>Desnivel &Delta;z (m)<input type="number" data-key="desnivel" value="70" step="0.1"></label>
+          <label>Carga residual (m)<input type="number" data-key="presion" value="2.0" step="0.1"></label>
+          <label>K accesorios + succion<input type="number" data-key="k" value="4.59" step="0.01"></label>
+          <label>Factor de friccion f<input type="number" data-key="f" value="0.0245" step="0.0005"></label>
+        </div>
+      </fieldset>
 
-  <h3>Accesorios</h3>
-  <table>
-    <thead><tr><th>Accesorio</th><th class="num">Cant.</th><th>Funcion</th></tr></thead>
-    <tbody>
-      <tr><td>Cable de acero inoxidable 3&ndash;4 mm con prensacable y guardacabo</td><td class="num">1 juego</td><td>Suspension de la bomba</td></tr>
-      <tr><td>Viga o travesano de soporte sobre el estanque 1</td><td class="num">1</td><td>Anclaje de la suspension</td></tr>
-      <tr><td>Tramo flexible 1" reforzado, 0,5&ndash;1 m</td><td class="num">1</td><td>Desacople de vibracion</td></tr>
-      <tr><td>Adaptador PEAD 32 x 1" macho</td><td class="num">2</td><td>Bomba/tuberia y descarga al estanque 2</td></tr>
-      <tr><td>Reduccion 1 1/2" a 1"</td><td class="num">1</td><td>Conecta la descarga de 1 1/2" de la bomba con el tubo de 32 mm</td></tr>
-      <tr><td>Codo PEAD 32 PN16</td><td class="num">4</td><td>Quiebres del trazado</td></tr>
-      <tr><td>Union universal 1"</td><td class="num">2</td><td>Desmontaje de la bomba</td></tr>
-      <tr><td>Valvula de retencion 1" de cierre lento</td><td class="num">1</td><td>Protege el golpe de ariete de 2,6 bar</td></tr>
-      <tr><td>Valvula de bola 1"</td><td class="num">1</td><td>Corte en la descarga</td></tr>
-      <tr><td>Valvula de aire 1/2"</td><td class="num">1</td><td>Punto alto, junto al estanque 2</td></tr>
-      <tr><td>Manometro 0&ndash;16 bar con llave</td><td class="num">1</td><td>Control de la presion de trabajo</td></tr>
-      <tr><td>Prensaestopas o pasamuros para la tapa</td><td class="num">2</td><td>Cable electrico y tuberia</td></tr>
-      <tr><td>Interruptor de nivel (flotador o electrodo)</td><td class="num">2</td><td>Marcha en seco abajo y corte por llenado arriba</td></tr>
-    </tbody>
-  </table>
+      <fieldset>
+        <legend>Tuberia (PEAD PN16)</legend>
+        <div class="fgrid">
+          <label>Diametro exterior (mm)<select data-key="pipe"></select></label>
+          <label>OD (mm)<input type="number" data-key="od" value="32" step="0.1"></label>
+          <label>ID (mm)<input type="number" data-key="dint" value="26.2" step="0.1"></label>
+        </div>
+      </fieldset>
 
-  <div class="nota verde">
-    Ya <strong>no</strong> se necesita valvula de pie, ni linea de aspiracion, ni cebado: la bomba va
-    dentro del agua. Desaparece la mitad de los problemas tipicos de una instalacion de superficie.
+      <fieldset>
+        <legend>Demanda y estanques</legend>
+        <div class="fgrid">
+          <label>Personas<input type="number" data-key="personas" value="4" step="1" min="1"></label>
+          <label>Dotacion (L/persona/dia)<input type="number" data-key="dotacion" value="150" step="5"></label>
+          <label>Estanque 1 nominal (L)<input type="number" data-key="e1nom" value="5000" step="100"></label>
+          <label>Estanque 1 &Oslash; (m)<input type="number" data-key="e1d" value="1.78" step="0.01"></label>
+          <label>Estanque 1 parada (m)<input type="number" data-key="e1par" value="0.35" step="0.01"></label>
+          <label>Estanque 2 nominal (L)<input type="number" data-key="e2nom" value="2400" step="100"></label>
+          <label>Estanque 2 &Oslash; (m)<input type="number" data-key="e2d" value="1.65" step="0.01"></label>
+          <label>Estanque 2 residuo (m)<input type="number" data-key="e2res" value="0.05" step="0.01"></label>
+          <label>Autonomia objetivo (dias)<input type="number" data-key="diasobj" value="7" step="1"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Criterios</legend>
+        <div class="fgrid three">
+          <label>v max (m/s)<input type="number" data-key="vmax" value="1.5" step="0.1"></label>
+          <label>Llenado max (min)<input type="number" data-key="llenmax" value="90" step="5"></label>
+          <label>Presion max (bar)<input type="number" data-key="pmax" value="14" step="0.5"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Bomba y ariete</legend>
+        <div class="fgrid">
+          <label class="full">Curva Franklin MH<select data-key="bomba"></select></label>
+          <label>Caudal de diseno Q (L/s)<input type="number" data-key="qdis" value="0.50" step="0.01"></label>
+          <label>&eta; bomba<input type="number" data-key="eta" value="0.55" step="0.01"></label>
+          <label>&eta; motor<input type="number" data-key="etam" value="0.90" step="0.01"></label>
+          <label>Velocidad de onda a (m/s)<input type="number" data-key="onda" value="325" step="5"></label>
+        </div>
+      </fieldset>
+
+    </aside>
+
+    <div class="calc-main">
+      <div class="card">
+        <div class="card-head">
+          <h2>Esquema interactivo</h2>
+          <span class="hint">Los campos azules del dibujo son editables y estan sincronizados con la tabla</span>
+        </div>
+        <div class="calc-diagram-wrap">
+          <svg id="svg-calc" viewBox="0 0 1120 560" role="img" aria-label="Esquema interactivo del sistema de agua">
+            <defs>
+              <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7fbff"/>
+                <stop offset="100%" stop-color="#e8f2fa"/>
+              </linearGradient>
+              <linearGradient id="waterB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b7dcf3"/>
+                <stop offset="100%" stop-color="#7fc0e8"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1120" height="560" rx="14" fill="url(#skyB)"/>
+            <path d="M0,445 L360,445 L770,205 L1120,205 L1120,560 L0,560 Z" fill="#e9dfcf"/>
+            <path d="M0,445 L360,445 L770,205 L1120,205" fill="none" stroke="#7f9a54" stroke-width="4" stroke-linecap="round"/>
+            <!-- pozo -->
+            <rect x="66" y="445" width="28" height="100" rx="3" fill="#ffffff" stroke="#12385c" stroke-width="2.5"/>
+            <rect x="69" y="505" width="22" height="37" fill="#a9d7f0"/>
+            <rect x="72" y="527" width="16" height="14" rx="3" fill="#1d5b8f"/>
+            <path d="M80,520 L80,350 L166,350" fill="none" stroke="#1d5b8f" stroke-width="3" stroke-linecap="round"/>
+            <text x="18" y="32" class="svg-title" style="font-size:14px">Pozo profundo existente</text>
+            <text x="18" y="49" class="svg-sub">90 m de profundidad &middot; espejo de agua a 60 m</text>
+            <text x="18" y="65" class="svg-sub">bomba ya instalada</text>
+            <!-- estanque 1 -->
+            <rect x="165" y="335" width="125" height="107" rx="8" fill="#f1f9fe" stroke="#12385c" stroke-width="3"/>
+            <rect id="dg-e1-water" x="171" y="356" width="113" height="80" rx="4" fill="url(#waterB)"/>
+            <text x="227" y="458" text-anchor="middle" class="svg-small">cota 0</text>
+            <!-- succion y bomba -->
+            <line x1="290" y1="427" x2="327" y2="433" stroke="#1d5b8f" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="340" cy="432" r="13" fill="#1d5b8f" stroke="#fff" stroke-width="2"/>
+            <circle cx="340" cy="432" r="5" fill="#fff"/>
+            <!-- impulsion -->
+            <path d="M355,425 L790,185 L835,196" fill="none" stroke="#1d5b8f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- desnivel -->
+            <line x1="600" y1="445" x2="695" y2="445" stroke="#8a97a4" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <line x1="660" y1="205" x2="735" y2="205" stroke="#8a97a4" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <line x1="690" y1="210" x2="690" y2="440" stroke="#12385c" stroke-width="1.6" marker-start="url(#arrowUpB)" marker-end="url(#arrowDownB)"/>
+            <defs>
+              <marker id="arrowUpB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                <path d="M4,7 L1,1 L7,1 Z" fill="#12385c"/>
+              </marker>
+              <marker id="arrowDownB" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                <path d="M4,1 L1,7 L7,7 Z" fill="#12385c"/>
+              </marker>
+            </defs>
+            <rect x="632" y="365" width="118" height="34" rx="8" fill="#ffffff" stroke="#dfe4ea"/>
+            <text id="dg-dz" x="691" y="387" text-anchor="middle" class="svg-title" style="font-size:13px">70 m</text>
+            <!-- estanque 2 enterrado junto a la casa -->
+            <rect x="790" y="205" width="115" height="64" rx="10" fill="#dcecf7" stroke="#12385c" stroke-width="3"/>
+            <rect id="dg-e2-water" x="795" y="212" width="105" height="52" rx="6" fill="url(#waterB)"/>
+            <rect x="832" y="197" width="30" height="10" rx="3" fill="#6d7c8a"/>
+            <text x="847" y="288" text-anchor="middle" class="svg-small">enterrado</text>
+            <!-- casa -->
+            <rect x="930" y="120" width="160" height="85" fill="#ffffff" stroke="#12385c" stroke-width="3"/>
+            <path d="M920,120 L1010,68 L1100,120 Z" fill="#12385c"/>
+            <rect x="995" y="155" width="30" height="50" fill="#dcecf7" stroke="#12385c" stroke-width="2"/>
+            <rect x="947" y="140" width="24" height="24" fill="#dcecf7" stroke="#12385c" stroke-width="2"/>
+            <rect x="1049" y="140" width="24" height="24" fill="#dcecf7" stroke="#12385c" stroke-width="2"/>
+            <text x="1010" y="56" text-anchor="middle" class="svg-title" style="font-size:14px">Casa</text>
+            <text x="925" y="230" class="svg-small">Bomba con presostato</text>
+            <text x="925" y="246" class="svg-small">(existente) &rarr; red de la casa</text>
+            <text x="20" y="548" class="svg-small">Esquema sin escala vertical. El estanque 2 va enterrado junto a la casa.</text>
+          </svg>
+
+          <!-- campos editables sobre el dibujo, sincronizados con la tabla -->
+          <div class="dg-field" style="left:10.5%;top:43.5%">
+            <b>Estanque 1</b> <input type="number" data-key="e1nom" value="5000" step="100"> L &middot; &Oslash; <input type="number" data-key="e1d" value="1.78" step="0.01"> m
+            <br>util <b id="dg-e1-util">4.129</b> L &middot; muerto <b id="dg-e1-muerto">871</b> L
+          </div>
+
+          <div class="dg-field" style="left:29%;top:25%">
+            L <input type="number" data-key="largo" value="250" step="1"> m &middot; &Delta;z <input type="number" data-key="desnivel" value="70" step="0.1"> m
+            <br><b>PEAD</b> <select data-key="pipe"></select> PN16
+          </div>
+
+          <div class="dg-field" style="left:22%;top:80%">
+            <b>Q diseno</b> <input type="number" data-key="qdis" value="0.50" step="0.01"> L/s &middot; P eje <b id="dg-peje">0,73</b> kW
+          </div>
+
+          <div class="dg-field" style="left:57%;top:15%">
+            <b>Estanque 2</b> <input type="number" data-key="e2nom" value="2400" step="100"> L
+            <br>&Oslash; <input type="number" data-key="e2d" value="1.65" step="0.01"> m &middot; util <b id="dg-e2-util">2.293</b> L
+          </div>
+
+          <div class="dg-field" style="left:30%;top:3%">
+            <b>Consumo casa</b> <input type="number" data-key="personas" value="4" step="1"> pers &times;
+            <input type="number" data-key="dotacion" value="150" step="5"> L/p/d =
+            <b id="dg-dem">600</b> L/dia
+          </div>
+
+          <div class="dg-badge" style="left:50%;top:84%">
+            Reserva total <span id="dg-total">6.422</span> L &middot; <span id="dg-aut">10,7</span> dias
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="verdicts" id="veredictos"></div>
+        <div class="kpis small">
+          <div class="kpi"><span class="kpi-val" id="kpi-q">&mdash;</span><span class="kpi-sub">caudal real (punto de trabajo)</span></div>
+          <div class="kpi"><span class="kpi-val" id="kpi-h">&mdash;</span><span class="kpi-sub">altura en el punto real</span></div>
+          <div class="kpi"><span class="kpi-val" id="kpi-llen">&mdash;</span><span class="kpi-sub">llenado del estanque 2 (punto real)</span></div>
+          <div class="kpi"><span class="kpi-val" id="kpi-auto">&mdash;</span><span class="kpi-sub">autonomia total</span></div>
+        </div>
+
+        <div class="resgrid">
+          <div class="card">
+            <h3 style="margin-top:0">Punto de diseno</h3>
+            <table class="kw">
+              <tbody>
+                <tr><td>Caudal</td><td id="out-q">&mdash;</td></tr>
+                <tr><td>Velocidad</td><td id="out-v">&mdash;</td></tr>
+                <tr><td>Perdida hf (friccion + menores)</td><td id="out-hf">&mdash;</td></tr>
+                <tr><td>Altura manometrica H</td><td><strong id="out-h">&mdash;</strong></td></tr>
+                <tr><td>Presion de trabajo</td><td id="out-p">&mdash;</td></tr>
+                <tr><td>Cierre de la bomba (H0 de la curva)</td><td id="out-cierre">&mdash;</td></tr>
+                <tr><td>Ariete (Joukowsky)</td><td id="out-ariete">&mdash;</td></tr>
+                <tr><td>Cierre + ariete</td><td><strong id="out-cierre-ariete">&mdash;</strong></td></tr>
+                <tr><td>Potencia hidraulica</td><td id="out-phid">&mdash;</td></tr>
+                <tr><td>Potencia al eje</td><td id="out-peje">&mdash;</td></tr>
+                <tr><td>Potencia electrica</td><td id="out-pelec">&mdash;</td></tr>
+                <tr><td>Motor comercial (margen 15 %)</td><td id="out-motor">&mdash;</td></tr>
+                <tr><td>Llenado del estanque 2</td><td id="out-llenado">&mdash;</td></tr>
+                <tr><td>Marcha diaria</td><td id="out-marcha">&mdash;</td></tr>
+                <tr><td>Ciclos por dia (banda 50 % E2)</td><td id="out-ciclos">&mdash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3 style="margin-top:0">Bomba: punto real con la curva</h3>
+              <table class="kw">
+                <tbody>
+                  <tr><td>Modelo</td><td id="out-bomba">&mdash;</td></tr>
+                  <tr><td>Caudal del punto de trabajo</td><td id="out-pq">&mdash;</td></tr>
+                  <tr><td>Altura del punto de trabajo</td><td id="out-ph">&mdash;</td></tr>
+                  <tr><td>Velocidad en el punto</td><td id="out-pv">&mdash;</td></tr>
+                  <tr><td>Llenado del estanque 2 en el punto</td><td id="out-pllen">&mdash;</td></tr>
+                  <tr><td>Cierre de la curva (H0)</td><td id="out-h0">&mdash;</td></tr>
+                  <tr><td>Curva sobre el punto de diseno</td><td id="out-psobre">&mdash;</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0">Estanques y autonomia</h3>
+              <table class="kw">
+                <tbody>
+                  <tr><td>Estanque 1 (abajo)</td><td><span id="e1-nom">&mdash;</span> &middot; muerto <span id="e1-muerto">&mdash;</span> &middot; util <span id="e1-util">&mdash;</span></td></tr>
+                  <tr><td>Estanque 2 (arriba)</td><td><span id="e2-nom">&mdash;</span> &middot; muerto <span id="e2-muerto">&mdash;</span> &middot; util <span id="e2-util">&mdash;</span></td></tr>
+                  <tr><td><strong>Total</strong></td><td><strong id="tot-util">&mdash;</strong> utiles</td></tr>
+                  <tr><td>Demanda diaria</td><td id="out-dem">&mdash;</td></tr>
+                  <tr><td><strong>Autonomia total</strong></td><td><strong id="out-aut">&mdash;</strong></td></tr>
+                  <tr><td>Solo con el estanque superior</td><td id="out-autsup">&mdash;</td></tr>
+                  <tr><td>Energia por m3</td><td id="out-kwhm3">&mdash;</td></tr>
+                  <tr><td>Energia anual</td><td id="out-kwhano">&mdash;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Curvas y punto de trabajo</h2>
+        <svg id="grafico" viewBox="0 0 760 420" role="img" aria-label="Curva del sistema y curva de la bomba"></svg>
+        <p class="note">Sistema: H = &Delta;z + p + (f&middot;L/D + K)&middot;v&sup2;/2g. Bomba: tabla del fabricante (serie Franklin MH). El cierre se lee de la curva (altura a caudal cero).</p>
+      </div>
+    </div>
   </div>
-</section>
 
-<section>
-  <h2>5. Verificacion al recibir</h2>
-  <ol>
-    <li>La tuberia debe decir <code>PE 100 &middot; 32 mm &middot; PN16 &middot; SDR 11</code>; medir el espesor: 2,9 mm.</li>
-    <li>La bomba debe traer curva H&ndash;Q: comprobar que pasa por 1,44 m&sup3;/h a 80 m y que el <strong>cierre supera 72,3 m</strong>.</li>
-    <li>Placa del motor: 1,1 kW, 220 V monofasico, IP68, AISI 304.</li>
-    <li>Cable sumergible y caja partidora con proteccion termica incluidos; largo de cable suficiente.</li>
-    <li>Probar la linea a 12 bar (1,5 veces la presion de trabajo) antes de tapar la zanja.</li>
-    <li>Probar el corte por nivel bajo antes de dejar la bomba sola: una sumergible en seco se destruye en minutos.</li>
-  </ol>
 </section>
 
 </main>
 
-<footer>
-  <p><strong>Fuentes:</strong> Sodimac Chile (estanques Infraplast y Amerplast) y Punto Bombas (series Propumps
-  4SRM4 y LEO XRm, incluidas sus fichas tecnicas en PDF). Las imagenes se cargan desde los sitios de origen,
-  por lo que se requiere conexion a internet.</p>
-  <p><strong>Precios y stock</strong> corresponden a la revision del 2026-11-20 y cambian. Las fotos de las
-  bombas son de la serie, no necesariamente del modelo exacto. Calculo y memoria del proyecto:
-  <code>agua/MEMORIA-CALCULO.md</code>, <code>agua/DISENO-FINAL.md</code>, <code>agua/FICHA-COMPRA.md</code>
-  y <code>agua/calculos/bomba_sumergible.py</code>.</p>
+<footer class="wrap">
+  El Maiten &middot; agua &middot; version 2026-12-18 &middot; datos de <code>agua/calculos/resultados/diseno.json</code> y <code>escenarios.csv</code>. Modelo hidraulico simplificado; sin modulo economico.
 </footer>
 
+<script>
+"use strict";
+
+/* ---------- utilidades compartidas ---------- */
+function $(id) { return document.getElementById(id); }
+function fmt(x, d) {
+  if (!isFinite(x)) return "-";
+  return x.toLocaleString("es-CL", {minimumFractionDigits: d, maximumFractionDigits: d});
+}
+function fmtOrDash(x, d) { return (typeof x === "number" && isFinite(x)) ? fmt(x, d) : "-"; }
+
+/* ---------- pestanas ---------- */
+(function initTabs() {
+  var tabs = document.querySelectorAll(".tab");
+  var panels = document.querySelectorAll(".tabpanel");
+  function show(name) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].dataset.tab === name;
+      tabs[i].classList.toggle("active", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle("active", panels[j].id === "panel-" + name);
+    }
+  }
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () { show(this.dataset.tab); });
+  }
+  if (window.location.hash === "#calculadora") show("calc");
+})();
+
+/* ============================================================ ESCENARIOS (pestana Diseno) */
+var ESCENARIOS = {
+  A: {
+    nombre: "5.000 + 2.400 L", e1nom: 5000, e1d: 1.78, muerto1: 871, util1: 4129,
+    e2nom: 2400, e2d: 1.65, util2: 2293,
+    total: 6422, aut: 10.7, margen: 3.7,
+    hint: "Escenario A: estanque inferior de 5.000 L y estanque superior enterrado de 2.400 L. Reserva total 6.422 L utiles = 10,7 dias a 600 L/dia; 3,8 dias solo con el estanque superior."
+  },
+  B: {
+    nombre: "3.400 + 1.200 L", e1nom: 3400, e1d: 2.00, muerto1: 1100, util1: 2300,
+    e2nom: 1200, e2d: 0.92, util2: 1167,
+    total: 3467, aut: 5.8, margen: -1.2,
+    hint: "Escenario B: estanque inferior comercial de 3.400 L (el mas cercano a 3.500 L) y estanque superior enterrado de 1.200 L. Reserva total 3.467 L utiles = 5,8 dias: NO cumple los 7 dias (le faltan 1,2 dias)."
+  }
+};
+
+(function initEscenarios() {
+  var botones = document.querySelectorAll(".seg-btn");
+  var filas = document.querySelectorAll("tbody tr[data-row]");
+  function pintar(clave) {
+    var e = ESCENARIOS[clave];
+    if (!e) return;
+    for (var i = 0; i < botones.length; i++) botones[i].classList.toggle("active", botones[i].dataset.esc === clave);
+    for (var j = 0; j < filas.length; j++) filas[j].classList.toggle("active", filas[j].dataset.row === clave);
+    $("kpi-reserva").textContent = fmt(e.total, 0) + " L";
+    $("kpi-reserva-sub").textContent = fmt(e.aut, 1) + " dias - escenario " + clave + (e.margen < 0 ? " · no cumple" : "");
+    $("kpi-reserva").style.color = e.margen < 0 ? "var(--warn)" : "var(--navy)";
+    $("esc-hint").textContent = e.hint;
+    $("e1-title").textContent = "Estanque 1 · " + fmt(e.e1nom, 0) + " L";
+    $("e1-sub").textContent = "cota 0 · " + fmt(e.util1, 0) + " L utiles";
+    $("e1-dim").textContent = "Ø " + fmt(e.e1d, 2) + " m · muerto " + fmt(e.muerto1, 0) + " L";
+    var frac = Math.max(0.05, Math.min(1, e.util1 / Math.max(e.e1nom, 1)));
+    var alto = 95 * frac, y = 436 - alto;
+    var w = $("e1-water");
+    w.setAttribute("y", y.toFixed(1));
+    w.setAttribute("height", alto.toFixed(1));
+    $("e2-title").textContent = "Estanque 2 · " + fmt(e.e2nom, 0) + " L";
+    $("svg-e2-util").textContent = fmt(e.util2, 0) + " L utiles · residuo 5 cm";
+    var frac2 = Math.max(0.05, Math.min(1, e.util2 / Math.max(e.e2nom, 1)));
+    var alto2 = 54 * frac2, y2 = 264 - alto2;
+    var w2 = $("e2-water");
+    w2.setAttribute("y", y2.toFixed(1));
+    w2.setAttribute("height", alto2.toFixed(1));
+  }
+  for (var i = 0; i < botones.length; i++) {
+    botones[i].addEventListener("click", function () { pintar(this.dataset.esc); });
+  }
+  pintar("A");
+})();
+
+/* ============================================================ CALCULADORA */
+var PIPE = {
+  25: {id: 20.4},
+  32: {id: 26.2},
+  40: {id: 32.7},
+  50: {id: 40.9},
+  63: {id: 51.4},
+  75: {id: 61.4},
+  90: {id: 73.6},
+  110: {id: 90.0}
+};
+
+var Q35 = [0, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7];
+var PUMPS = [
+  {key: "3MH-7", label: "3MH-7 (3FMH7B) - 1,1 kW (1,5 hp)", kw: 1.1,
+   q: [0, 1.5, 2, 2.5, 3, 3.5, 4, 4.5], h: [78, 70.5, 66, 60.5, 54, 47.5, 40, 32]},
+  {key: "3MH-9", label: "3MH-9 (3FMH9B) - 1,5 kW (2 hp)", kw: 1.5,
+   q: [0, 1.5, 2, 2.5, 3, 3.5, 4, 4.5], h: [101, 91.5, 85.5, 79, 70.5, 61.5, 52, 41]},
+  {key: "5MH-5", label: "5MH-5 (5FMH5B) - 1,1 kW (1,5 hp)", kw: 1.1,
+   q: Q35, h: [58, 53, 51.5, 50, 48.5, 46.5, 44, 41.5, 38.5, 35.5, 27.5]},
+  {key: "5MH-7", label: "5MH-7 (5FMH7B) - 1,5 kW (2 hp)", kw: 1.5,
+   q: Q35, h: [81.5, 74.5, 72.5, 70, 68, 65, 61.5, 58, 54, 49.5, 38.5]},
+  {key: "5MH-8", label: "5MH-8 (5FMH8B) - 1,85 kW (2,5 hp)", kw: 1.85,
+   q: Q35, h: [92.5, 84, 82, 79, 76.5, 73, 69, 65, 60, 54.5, 42]},
+  {key: "5MH-9", label: "5MH-9 (5FMH9B) - 2,2 kW (3 hp)", kw: 2.2,
+   q: Q35, h: [104, 95.5, 93, 90.5, 87.5, 83.5, 79.5, 75, 70, 64, 50]}
+];
+
+var G = 9.81, RHO = 998, MOTORES = [0.75, 1.1, 1.5, 2.2, 3.0, 4.0];
+
+function firstEl(key) { return document.querySelector('[data-key="' + key + '"]'); }
+function val(key) {
+  var el = firstEl(key);
+  var x = parseFloat(String(el ? el.value : "").replace(",", "."));
+  return isFinite(x) ? x : 0;
+}
+function valStr(key) {
+  var el = firstEl(key);
+  return el ? String(el.value) : "";
+}
+function setField(key, value) {
+  var els = document.querySelectorAll('[data-key="' + key + '"]');
+  for (var i = 0; i < els.length; i++) els[i].value = value;
+}
+
+function areaD(d_mm) { return Math.PI * Math.pow(d_mm / 1000, 2) / 4; }
+
+function hfDe(q_ls, d_mm, L, K, f) {
+  var v = (q_ls / 1000) / areaD(d_mm);
+  return (f * L / (d_mm / 1000) + K) * v * v / (2 * G);
+}
+function hsys(q_ls, s) {
+  return s.z + s.pres + hfDe(q_ls, s.dint, s.L, s.K, s.f);
+}
+
+function pumpH(p, q_ls) {
+  var qm = q_ls * 3.6;
+  var q = p.q, h = p.h;
+  if (qm <= q[0]) return h[0];
+  if (qm >= q[q.length - 1]) return h[h.length - 1];
+  for (var i = 0; i < q.length - 1; i++) {
+    if (qm >= q[i] && qm <= q[i + 1]) {
+      var t = (qm - q[i]) / (q[i + 1] - q[i]);
+      return h[i] + t * (h[i + 1] - h[i]);
+    }
+  }
+  return h[h.length - 1];
+}
+
+function puntoOperacion(p, s) {
+  var qmax = p.q[p.q.length - 1] / 3.6;
+  var prev = null;
+  for (var k = 1; k <= 4000; k++) {
+    var q = qmax * k / 4000;
+    var d = pumpH(p, q) - hsys(q, s);
+    if (prev && prev.d > 0 && d <= 0) {
+      var qo = prev.q + (q - prev.q) * prev.d / (prev.d - d);
+      return {q: qo, h: hsys(qo, s)};
+    }
+    prev = {q: q, d: d};
+  }
+  return null;
+}
+
+function motorComercial(peje) {
+  for (var i = 0; i < MOTORES.length; i++) if (MOTORES[i] >= peje * 1.15) return MOTORES[i];
+  return MOTORES[MOTORES.length - 1];
+}
+
+function leerEstado() {
+  var s = {};
+  s.L = val("largo"); s.z = val("desnivel"); s.pres = val("presion"); s.K = val("k");
+  s.od = val("od"); s.dint = Math.max(val("dint"), 0.001); s.f = val("f");
+  s.personas = val("personas"); s.dotacion = val("dotacion"); s.diasobj = val("diasobj");
+  s.e1nom = val("e1nom"); s.e1d = Math.max(val("e1d"), 0.01); s.e1par = val("e1par");
+  s.e2nom = val("e2nom"); s.e2d = Math.max(val("e2d"), 0.01); s.e2res = val("e2res");
+  s.vmax = val("vmax"); s.llenmax = val("llenmax"); s.pmax = val("pmax");
+  s.qdis = val("qdis"); s.eta = Math.max(val("eta"), 0.01); s.etam = Math.max(val("etam"), 0.01);
+  s.onda = val("onda");
+  var idx = parseInt(valStr("bomba"), 10);
+  s.pump = PUMPS[isFinite(idx) && PUMPS[idx] ? idx : 1];
+  return s;
+}
+
+function updateDiagram(s, r) {
+  $("dg-e1-util").textContent = fmt(r.u1, 0);
+  $("dg-e1-muerto").textContent = fmt(r.m1, 0);
+  $("dg-e2-util").textContent = fmt(r.u2, 0);
+  $("dg-dem").textContent = fmt(r.demanda, 0);
+  $("dg-total").textContent = fmt(r.ut, 0);
+  $("dg-aut").textContent = fmt(r.auto, 1);
+  $("dg-peje").textContent = fmt(r.peje, 2);
+  $("dg-dz").textContent = fmt(s.z, 0) + " m";
+  var frac1 = Math.max(0.03, Math.min(1, r.u1 / Math.max(s.e1nom, 1)));
+  var h1 = 95 * frac1, y1 = 436 - h1;
+  $("dg-e1-water").setAttribute("y", y1.toFixed(1));
+  $("dg-e1-water").setAttribute("height", h1.toFixed(1));
+  var frac2 = Math.max(0.03, Math.min(1, r.u2 / Math.max(s.e2nom, 1)));
+  var h2 = 52 * frac2, y2 = 264 - h2;
+  $("dg-e2-water").setAttribute("y", y2.toFixed(1));
+  $("dg-e2-water").setAttribute("height", h2.toFixed(1));
+}
+
+function recalc() {
+  var s = leerEstado();
+  var q = s.qdis;
+  var v = (q / 1000) / areaD(s.dint);
+  var hf = hfDe(q, s.dint, s.L, s.K, s.f);
+  var H = s.z + s.pres + hf;
+  var pbar = H / 10.197;
+  var p = s.pump;
+  var op = puntoOperacion(p, s);
+  var vop = op ? (op.q / 1000) / areaD(s.dint) : 0;
+  var vmaxv = Math.max(v, vop);
+  var h0 = p.h[0];
+  var cierre = h0 / 10.197;
+  var ariete = RHO * s.onda * vmaxv / 1e5;
+  var cierreAriete = cierre + ariete;
+  var qs = q / 1000;
+  var phid = RHO * G * qs * H / 1000;
+  var peje = phid / s.eta;
+  var pelec = peje / s.etam;
+  var motor = motorComercial(peje);
+  var demanda = s.personas * s.dotacion;
+  var semanal = demanda * 7;
+  var llenado = s.e2nom / Math.max(q * 60, 1e-9);
+  var marcha = demanda / Math.max(q * 60, 1e-9);
+  var banda = 0.5 * s.e2nom;
+  var ciclos = demanda / Math.max(banda, 1);
+  var kwhm3 = pelec / Math.max(q * 3.6, 1e-9);
+  var kwhAno = kwhm3 * (semanal / 1000 * 52);
+
+  var a1 = Math.PI * Math.pow(s.e1d / 2, 2), a2 = Math.PI * Math.pow(s.e2d / 2, 2);
+  var m1 = a1 * s.e1par * 1000, m2 = a2 * s.e2res * 1000;
+  var u1 = s.e1nom - m1, u2 = s.e2nom - m2;
+  var ut = u1 + u2;
+  var auto = ut / Math.max(demanda, 1), autosup = u2 / Math.max(demanda, 1);
+
+  var hpDis = pumpH(p, q);
+  var sobre = hpDis >= hsys(q, s) - 0.05;
+
+  /* salidas punto de diseno */
+  $("out-q").textContent = fmt(q, 2) + " L/s (" + fmt(q * 3.6, 2) + " m3/h)";
+  $("out-v").textContent = fmt(v, 2) + " m/s";
+  $("out-hf").textContent = fmt(hf, 2) + " m";
+  $("out-h").textContent = fmt(H, 1) + " m";
+  $("out-p").textContent = fmt(pbar, 1) + " bar";
+  $("out-cierre").textContent = fmt(h0, 1) + " m = " + fmt(cierre, 1) + " bar";
+  $("out-ariete").textContent = fmt(ariete, 2) + " bar (v " + fmt(vmaxv, 2) + " m/s)";
+  $("out-cierre-ariete").textContent = fmt(cierreAriete, 1) + " bar";
+  $("out-phid").textContent = fmt(phid, 2) + " kW";
+  $("out-peje").textContent = fmt(peje, 2) + " kW";
+  $("out-pelec").textContent = fmt(pelec, 2) + " kW";
+  $("out-motor").textContent = fmt(motor, 2) + " kW (" + fmt(100 * peje / Math.max(motor, 0.01), 0) + " % de carga)";
+  $("out-llenado").textContent = fmt(llenado, 0) + " min";
+  $("out-marcha").textContent = fmt(marcha, 0) + " min/dia";
+  $("out-ciclos").textContent = fmt(ciclos, 2) + " /dia (" + fmt(llenado / 2, 0) + " min por ciclo)";
+
+  /* estanques */
+  $("e1-nom").textContent = fmt(s.e1nom, 0) + " L";
+  $("e1-muerto").textContent = fmt(m1, 0) + " L";
+  $("e1-util").textContent = fmt(u1, 0) + " L";
+  $("e2-nom").textContent = fmt(s.e2nom, 0) + " L";
+  $("e2-muerto").textContent = fmt(m2, 0) + " L";
+  $("e2-util").textContent = fmt(u2, 0) + " L";
+  $("tot-util").textContent = fmt(ut, 0) + " L";
+  $("out-dem").textContent = fmt(demanda, 0) + " L/dia";
+  $("out-aut").textContent = fmt(auto, 1) + " dias";
+  $("out-autsup").textContent = fmt(autosup, 1) + " dias";
+
+  /* energia */
+  $("out-kwhm3").textContent = fmt(kwhm3, 3) + " kWh/m3";
+  $("out-kwhano").textContent = fmt(kwhAno, 0) + " kWh/ano";
+
+  /* bomba: curva */
+  $("out-bomba").textContent = p.label;
+  if (op) {
+    var vp = (op.q / 1000) / areaD(s.dint);
+    $("out-pq").textContent = fmt(op.q, 3) + " L/s (" + fmt(op.q * 3.6, 2) + " m3/h)";
+    $("out-ph").textContent = fmt(op.h, 1) + " m";
+    $("out-pv").textContent = fmt(vp, 2) + " m/s";
+    $("out-pllen").textContent = fmt(s.e2nom / Math.max(op.q * 60, 1e-9), 0) + " min";
+  } else {
+    $("out-pq").textContent = "sin cruce con la curva del sistema";
+    $("out-ph").textContent = "-";
+    $("out-pv").textContent = "-";
+    $("out-pllen").textContent = "-";
+  }
+  $("out-h0").textContent = fmt(h0, 1) + " m (" + fmt(cierre, 1) + " bar)";
+  $("out-psobre").textContent = sobre
+    ? "si: " + fmt(hpDis, 1) + " m >= " + fmt(hsys(q, s), 1) + " m"
+    : "no: " + fmt(hpDis, 1) + " m < " + fmt(hsys(q, s), 1) + " m";
+
+  /* KPIs */
+  $("kpi-q").textContent = op ? fmt(op.q, 2) + " L/s" : "-";
+  $("kpi-h").textContent = op ? fmt(op.h, 1) + " m" : "-";
+  $("kpi-llen").textContent = op ? fmt(s.e2nom / Math.max(op.q * 60, 1e-9), 0) + " min" : "-";
+  $("kpi-auto").textContent = fmt(auto, 1) + " dias";
+
+  /* veredictos */
+  var ver = [];
+  ver.push({ok: v <= s.vmax, t: "Velocidad " + fmt(v, 2) + " m/s <= " + fmt(s.vmax, 1) + " m/s"});
+  ver.push({ok: llenado <= s.llenmax, t: "Llenado " + fmt(llenado, 0) + " min <= " + fmt(s.llenmax, 0) + " min"});
+  ver.push({ok: cierreAriete <= s.pmax, t: "Cierre + ariete " + fmt(cierreAriete, 1) + " bar <= " + fmt(s.pmax, 1) + " bar"});
+  ver.push({ok: auto >= s.diasobj, t: "Autonomia " + fmt(auto, 1) + " d >= " + fmt(s.diasobj, 0) + " d"});
+  ver.push({ok: sobre, t: sobre ? "La curva de la bomba pasa sobre el punto de diseno"
+                                  : "La curva de la bomba NO pasa sobre el punto de diseno"});
+  if (op) {
+    ver.push({ok: s.e2nom / Math.max(op.q * 60, 1e-9) <= s.llenmax,
+              t: "El punto real llena en " + fmt(s.e2nom / Math.max(op.q * 60, 1e-9), 0) + " min <= " + fmt(s.llenmax, 0) + " min"});
+  } else {
+    ver.push({ok: false, t: "La bomba no cruza la curva del sistema"});
+  }
+  var html = "";
+  for (var i = 0; i < ver.length; i++) {
+    html += '<span class="chip' + (ver[i].ok ? "" : " no") + '">' + (ver[i].ok ? "OK" : "NO") + " &middot; " + ver[i].t + "</span>";
+  }
+  $("veredictos").innerHTML = html;
+
+  updateDiagram(s, {u1: u1, m1: m1, u2: u2, m2: m2, ut: ut, demanda: demanda, auto: auto, v: v, hf: hf, peje: peje});
+  dibujar(s, p, op);
+}
+
+/* ---------- grafico SVG (curva del sistema y bomba) ---------- */
+function dibujar(s, p, op) {
+  var W = 760, Hh = 420, ml = 64, mr = 22, mt = 34, mb = 52;
+  var qmaxCurva = p.q[p.q.length - 1] / 3.6;
+  var xmax = Math.ceil(Math.max(0.8, qmaxCurva) * 10) / 10;
+  var ymin = 50;
+  var ymax = Math.ceil(Math.max(110, p.h[0] + 10) / 10) * 10;
+  var x = function(q) { return ml + (q / xmax) * (W - ml - mr); };
+  var y = function(h) { return Hh - mb - ((h - ymin) / (ymax - ymin)) * (Hh - mt - mb); };
+  var sHtml = "";
+
+  for (var h = ymin; h <= ymax; h += 10) {
+    sHtml += '<line x1="' + ml + '" y1="' + y(h) + '" x2="' + (W - mr) + '" y2="' + y(h) +
+             '" stroke="#e4e9ee" stroke-width="1"/>';
+    sHtml += '<text x="' + (ml - 6) + '" y="' + (y(h) + 4) + '" text-anchor="end" font-size="11" fill="#4a5560">' + h + '</text>';
+  }
+  var qstep = xmax > 1.2 ? 0.2 : 0.1;
+  for (var k = 0; k <= xmax + 1e-9; k += qstep) {
+    var kk = Math.round(k * 100) / 100;
+    sHtml += '<line x1="' + x(kk) + '" y1="' + (Hh - mb) + '" x2="' + x(kk) + '" y2="' + mt +
+             '" stroke="#f0f3f6" stroke-width="1"/>';
+    sHtml += '<text x="' + x(kk) + '" y="' + (Hh - mb + 16) + '" text-anchor="middle" font-size="11" fill="#4a5560">' +
+             kk.toLocaleString("es-CL", {maximumFractionDigits: 1}) + '</text>';
+  }
+  sHtml += '<line x1="' + ml + '" y1="' + (Hh - mb) + '" x2="' + (W - mr) + '" y2="' + (Hh - mb) + '" stroke="#8a97a4" stroke-width="1.5"/>';
+  sHtml += '<line x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (Hh - mb) + '" stroke="#8a97a4" stroke-width="1.5"/>';
+  sHtml += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (Hh - 12) + '" text-anchor="middle" font-size="12" fill="#12385c">Caudal Q (L/s)</text>';
+  sHtml += '<text x="16" y="' + ((mt + Hh - mb) / 2) + '" text-anchor="middle" font-size="12" fill="#12385c" transform="rotate(-90 16 ' + ((mt + Hh - mb) / 2) + ')">Altura H (m)</text>';
+
+  /* curva del sistema */
+  var pts = [];
+  for (var i = 0; i <= 120; i++) {
+    var q = xmax * i / 120;
+    var hh = hsys(q, s);
+    if (hh > ymax) break;
+    if (hh < ymin) continue;
+    pts.push(x(q).toFixed(1) + "," + y(hh).toFixed(1));
+  }
+  if (pts.length > 1) {
+    sHtml += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#1d5b8f" stroke-width="3"/>';
+  }
+
+  /* curva de la bomba */
+  var pb = [];
+  for (var j = 0; j < p.q.length; j++) {
+    var hq = p.h[j];
+    if (hq < ymin) hq = ymin;
+    pb.push(x(p.q[j] / 3.6).toFixed(1) + "," + y(hq).toFixed(1));
+  }
+  sHtml += '<polyline points="' + pb.join(" ") + '" fill="none" stroke="#c76a1a" stroke-width="3"/>';
+
+  /* punto de diseno */
+  var hdis = hsys(s.qdis, s);
+  if (s.qdis <= xmax && hdis >= ymin && hdis <= ymax) {
+    sHtml += '<line x1="' + x(s.qdis) + '" y1="' + y(hdis) + '" x2="' + x(s.qdis) + '" y2="' + (Hh - mb) +
+             '" stroke="#12385c" stroke-width="1" stroke-dasharray="4 3"/>';
+    sHtml += '<circle cx="' + x(s.qdis) + '" cy="' + y(hdis) + '" r="4" fill="#12385c"/>';
+    sHtml += '<text x="' + (x(s.qdis) + 10) + '" y="' + (y(hdis) + 26) + '" font-size="11" fill="#12385c">dise&ntilde;o ' +
+             fmt(s.qdis, 2) + ' L/s, ' + fmt(hdis, 1) + ' m</text>';
+  }
+
+  /* punto de trabajo real */
+  if (op && op.q <= xmax && op.h >= ymin && op.h <= ymax) {
+    sHtml += '<circle cx="' + x(op.q) + '" cy="' + y(op.h) + '" r="5.5" fill="#1c7c4a" stroke="#fff" stroke-width="1.5"/>';
+    sHtml += '<text x="' + (x(op.q) - 10) + '" y="' + (y(op.h) - 10) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#1c7c4a">punto de trabajo ' +
+             fmt(op.q, 2) + ' L/s, ' + fmt(op.h, 1) + ' m</text>';
+  }
+
+  sHtml += '<line x1="' + (ml + 10) + '" y1="14" x2="' + (ml + 34) + '" y2="14" stroke="#1d5b8f" stroke-width="3"/>' +
+           '<text x="' + (ml + 40) + '" y="18" font-size="11.5" fill="#1f2933">curva del sistema</text>';
+  sHtml += '<line x1="' + (ml + 170) + '" y1="14" x2="' + (ml + 194) + '" y2="14" stroke="#c76a1a" stroke-width="3"/>' +
+           '<text x="' + (ml + 200) + '" y="18" font-size="11.5" fill="#1f2933">curva de la bomba (' + p.key + ')</text>';
+  sHtml += '<circle cx="' + (ml + 400) + '" cy="14" r="4.5" fill="#1c7c4a"/>' +
+           '<text x="' + (ml + 410) + '" y="18" font-size="11.5" fill="#1f2933">punto de trabajo</text>';
+
+  $("grafico").innerHTML = sHtml;
+}
+
+/* ---------- inicializacion de la calculadora ---------- */
+(function initCalc() {
+  // opciones de los selectores
+  var pipeKeys = [25, 32, 40, 50, 63, 75, 90, 110];
+  var pipeSel = document.querySelectorAll('select[data-key="pipe"]');
+  for (var a = 0; a < pipeSel.length; a++) {
+    for (var b = 0; b < pipeKeys.length; b++) {
+      var o = document.createElement("option");
+      o.value = String(pipeKeys[b]);
+      o.textContent = pipeKeys[b] + " mm (ID " + String(PIPE[pipeKeys[b]].id).replace(".", ",") + ")";
+      pipeSel[a].appendChild(o);
+    }
+    pipeSel[a].value = "32";
+  }
+  var selB = document.querySelector('select[data-key="bomba"]');
+  if (selB) {
+    for (var i = 0; i < PUMPS.length; i++) {
+      var opc = document.createElement("option");
+      opc.value = String(i);
+      opc.textContent = PUMPS[i].label;
+      selB.appendChild(opc);
+    }
+    selB.value = "1"; /* 3MH-9 por defecto */
+  }
+
+  // valores por defecto (primera aparicion de cada key es la tabla de entrada)
+  var defaults = {};
+  var all = document.querySelectorAll("[data-key]");
+  for (var d = 0; d < all.length; d++) {
+    var k = all[d].dataset.key;
+    if (!(k in defaults)) defaults[k] = all[d].value;
+  }
+
+  function onKeyChange(e) {
+    var el = e.target, key = el.dataset.key, v = el.value;
+    var same = document.querySelectorAll('[data-key="' + key + '"]');
+    for (var i = 0; i < same.length; i++) if (same[i] !== el) same[i].value = v;
+    if (key === "pipe") {
+      var p = PIPE[v];
+      if (p) {
+        setField("od", v);
+        setField("dint", p.id);
+      }
+    }
+    recalc();
+  }
+  for (var e = 0; e < all.length; e++) {
+    var ev = all[e].tagName === "SELECT" ? "change" : "input";
+    all[e].addEventListener(ev, onKeyChange);
+  }
+
+  $("reset-calc").addEventListener("click", function () {
+    var keys = Object.keys(defaults);
+    for (var i = 0; i < keys.length; i++) setField(keys[i], defaults[keys[i]]);
+    recalc();
+  });
+
+  var PRESETS = {
+    A: {e1nom: 5000, e1d: 1.78, e1par: 0.35, e2nom: 2400, e2d: 1.65, e2res: 0.05},
+    B: {e1nom: 3400, e1d: 2.00, e1par: 0.35, e2nom: 1200, e2d: 0.92, e2res: 0.05}
+  };
+  var presets = document.querySelectorAll("[data-preset]");
+  for (var p = 0; p < presets.length; p++) {
+    presets[p].addEventListener("click", function () {
+      var preset = PRESETS[this.dataset.preset];
+      if (!preset) return;
+      var keys = Object.keys(preset);
+      for (var i = 0; i < keys.length; i++) setField(keys[i], preset[keys[i]]);
+      recalc();
+    });
+  }
+
+  recalc();
+})();
+</script>
 </body>
 </html>
