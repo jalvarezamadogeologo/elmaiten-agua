@@ -131,6 +131,15 @@
   .resgrid + .card{margin-top:18px}
   .resgrid .kw td{padding:6px 8px}
   #grafico{display:block;width:100%;height:auto;margin-top:4px}
+  .acc-table td,.acc-table th{padding:5px 8px;font-size:.82rem}
+  .acc-table tr.grp td{background:var(--sky);color:var(--navy);font-weight:700;font-size:.7rem;
+                       text-transform:uppercase;letter-spacing:.08em;padding:3px 8px}
+  .acc-table input[type=number]{width:56px;padding:3px 5px;border:1px solid #cbd8e6;border-radius:5px;
+       font:inherit;font-size:.82rem;text-align:right;background:#f5fbff;color:var(--ink)}
+  .acc-table td.kcell{font-variant-numeric:tabular-nums}
+  .acc-table tfoot td{padding:6px 8px;border-top:2px solid var(--line);border-bottom:0}
+  details.acc-fuentes{margin-top:10px;font-size:.8rem;color:var(--muted)}
+  details.acc-fuentes summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:.8rem}
   footer{font-size:.78rem;color:var(--muted);padding-bottom:30px}
   @media (max-width:980px){
     .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -154,7 +163,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">El Maiten &middot; red de agua &middot; version 2026-12-18</p>
+    <p class="eyebrow">El Maiten &middot; red de agua &middot; version 2026-12-23</p>
     <h1>Sistema de agua: pozo, estanques y linea de impulsion</h1>
     <p class="lead">Pozo profundo existente &rarr; estanque inferior en superficie (cota 0) &rarr; bomba de superficie &rarr; 250 m de PEAD &rarr; estanque superior enterrado junto a la casa &rarr; red de la casa.</p>
   </div>
@@ -193,7 +202,7 @@
     </div>
     <div class="kpi">
       <span class="kpi-label">Bombeo</span>
-      <span class="kpi-val">0,50 L/s &middot; 82,4 m</span>
+      <span class="kpi-val">0,50 L/s &middot; 82,5 m</span>
       <span class="kpi-sub">PEAD 32 PN16 &middot; 250 m &middot; 70 m de desnivel</span>
     </div>
     <div class="kpi">
@@ -249,8 +258,8 @@
       <g>
         <rect x="450" y="150" width="255" height="72" rx="10" fill="#ffffff" stroke="#dfe4ea"/>
         <text x="465" y="173" class="svg-title">PEAD 32 PN16 &middot; 250 m</text>
-        <text x="465" y="191" class="svg-sub">v 0,93 m/s &middot; hf 10,4 m</text>
-        <text x="465" y="208" class="svg-sub">H = 82,4 m &middot; SDR 11 &middot; ID 26,2 mm</text>
+        <text x="465" y="191" class="svg-sub">v 0,93 m/s &middot; perdidas 10,5 m (K 4,41)</text>
+        <text x="465" y="208" class="svg-sub">H = 82,5 m &middot; SDR 11 &middot; ID 26,2 mm</text>
       </g>
       <!-- desnivel 70 m -->
       <line x1="600" y1="445" x2="695" y2="445" stroke="#8a97a4" stroke-width="1.2" stroke-dasharray="5 4"/>
@@ -338,8 +347,9 @@
           <tr><td>Material y diametro</td><td>PEAD PE 100, 32 mm exterior, PN16 (SDR 11); ID 26,2 mm</td></tr>
           <tr><td>Largo</td><td>250 m medidos; comprar 263 m (+5 %)</td></tr>
           <tr><td>Caudal y velocidad</td><td>0,50 L/s (1,8 m&sup3;/h); 0,93 m/s</td></tr>
-          <tr><td>Perdida</td><td>10,4 m (10,25 de friccion + 0,20 de accesorios)</td></tr>
-          <tr><td>Altura manometrica</td><td>82,4 m = 70 + 10,4 + 2,0</td></tr>
+          <tr><td>Accesorios (&Sigma;K)</td><td>4,41: 2 codos 90&deg; y 4 codos 45&deg; PEAD, 2 uniones, valvula de retencion (2,0), valvula de bola, descarga a estanque (1,0)</td></tr>
+          <tr><td>Perdida</td><td>10,5 m = 10,25 friccion + 0,19 accesorios (K 4,41) + 0,11 succion (0,05 friccion + 0,05 accesorios, K 2,91)</td></tr>
+          <tr><td>Altura manometrica</td><td>82,5 m = 70 + 10,5 + 2,0</td></tr>
           <tr><td>Presion</td><td>8,1 bar de trabajo; 9,7 con el cierre; 12,7 con ariete</td></tr>
           <tr><td>Prueba antes de tapar</td><td>12 bar durante 15 min</td></tr>
         </tbody>
@@ -349,10 +359,10 @@
       <h2>Bomba y operacion</h2>
       <table class="kw">
         <tbody>
-          <tr><td>Punto de trabajo</td><td>0,50 L/s a 82,4 m</td></tr>
+          <tr><td>Punto de trabajo</td><td>0,50 L/s a 82,5 m</td></tr>
           <tr><td>Tipo y potencia</td><td>multicelular de superficie; 1,1-1,5 kW (eje 0,73 kW)</td></tr>
           <tr><td>Cierre requerido</td><td>100-110 m (NPSHr &le; 4 m; cuerpo para 10 bar)</td></tr>
-          <tr><td>Candidato verificado</td><td>Franklin 3MH-9 (3FMH9B, 2 hp): cierre 101 m; cruza en 0,56 L/s a 85,2 m (71 min)</td></tr>
+          <tr><td>Candidato verificado</td><td>Franklin 3MH-9 (3FMH9B, 2 hp): cierre 101 m; cruza en 0,56 L/s a 85,3 m (71 min)</td></tr>
           <tr><td>Llenado del estanque 2</td><td>80 min en A (2.400 L) &middot; 40 min en B (1.200 L) a 0,50 L/s</td></tr>
           <tr><td>Marcha</td><td>20 min/dia; 1 ciclo cada 2 dias (40 min, banda 1.200 L)</td></tr>
           <tr><td>Energia</td><td>0,45 kWh/m&sup3; &rarr; 99 kWh/ano</td></tr>
@@ -368,6 +378,7 @@
           <tr><td>Nivel de parada</td><td>0,35 m sobre la base (mantiene carter y linea llenos)</td></tr>
           <tr><td>Valvula de pie</td><td>no hace falta con la parada a 0,35 m</td></tr>
           <tr><td>Linea de succion</td><td>PEAD 40 (ID 32,7), 3-4 m, subiendo 1-2 % hacia la bomba</td></tr>
+          <tr><td>Perdida de succion</td><td>0,11 m a 0,50 L/s (v 0,60 m/s; K 2,91 = toma con colador, codo 90&deg;, 2 uniones, válvula de bola y reducción)</td></tr>
           <tr><td>NPSH disponible</td><td>~10 m (NPSHr tipico 2-4 m: no es restriccion)</td></tr>
           <tr><td>Si se vacia mas abajo</td><td>bajo 0,25 m: valvula de pie y recebar a mano</td></tr>
         </tbody>
@@ -383,13 +394,13 @@
         <thead><tr><th>Q (L/s)</th><th class="num">PEAD</th><th class="num">v (m/s)</th><th class="num">H (m)</th><th class="num">Cierre + ariete</th><th>Cumple</th></tr></thead>
         <tbody>
           <tr><td>0,45</td><td class="num">32</td><td class="num">0,83</td><td class="num">80,5</td><td class="num">12,2 bar</td><td>si</td></tr>
-          <tr class="active"><td>0,50</td><td class="num">32</td><td class="num">0,93</td><td class="num">82,4</td><td class="num">12,7 bar</td><td>si</td></tr>
+          <tr class="active"><td>0,50</td><td class="num">32</td><td class="num">0,93</td><td class="num">82,5</td><td class="num">12,7 bar</td><td>si</td></tr>
           <tr><td>0,50</td><td class="num">25</td><td class="num">1,53</td><td class="num">108,4</td><td class="num">17,7 bar</td><td>no</td></tr>
-          <tr><td>0,50</td><td class="num">40</td><td class="num">0,60</td><td class="num">75,5</td><td class="num">10,8 bar</td><td>si</td></tr>
+          <tr><td>0,50</td><td class="num">40</td><td class="num">0,60</td><td class="num">75,6</td><td class="num">10,8 bar</td><td>si</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="callout"><strong>2 m/s es techo, no objetivo.</strong> Aqui el 85 % de la altura es desnivel estatico (70 de 82,4 m). A 0,45 L/s tambien se cumple (89 min de llenado); se adopta 0,50 L/s porque deja mas margen sobre el limite de 90 min (80 min).</div>
+    <div class="callout"><strong>2 m/s es techo, no objetivo.</strong> Aqui el 85 % de la altura es desnivel estatico (70 de 82,5 m). A 0,45 L/s tambien se cumple (89 min de llenado); se adopta 0,50 L/s porque deja mas margen sobre el limite de 90 min (80 min).</div>
   </div>
 
   <div class="card">
@@ -431,8 +442,9 @@
           <label>Largo L (m)<input type="number" data-key="largo" value="250" step="1" min="1"></label>
           <label>Desnivel &Delta;z (m)<input type="number" data-key="desnivel" value="70" step="0.1"></label>
           <label>Carga residual (m)<input type="number" data-key="presion" value="2.0" step="0.1"></label>
-          <label>K accesorios + succion<input type="number" data-key="k" value="4.59" step="0.01"></label>
           <label>Factor de friccion f<input type="number" data-key="f" value="0.0245" step="0.0005"></label>
+          <label>Largo succion (m)<input type="number" data-key="succL" value="4" step="0.1" min="0"></label>
+          <label>ID succion (mm)<input type="number" data-key="succId" value="32.7" step="0.1"></label>
         </div>
       </fieldset>
 
@@ -578,10 +590,49 @@
             <b id="dg-dem">600</b> L/dia
           </div>
 
+          <div class="dg-field" style="left:43%;top:43%">
+            <b>Accesorios</b> &Sigma;K imp <b id="dg-kimp">4,41</b> &middot; &Sigma;K suc <b id="dg-ksuc">2,91</b>
+            <br>menores <b id="dg-hm">0,25</b> m &middot; perdidas <b id="dg-hftot">10,55</b> m
+          </div>
+
           <div class="dg-badge" style="left:50%;top:84%">
             Reserva total <span id="dg-total">6.422</span> L &middot; <span id="dg-aut">10,7</span> dias
           </div>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Accesorios y perdidas menores</h2>
+          <span class="hint">h<sub>m</sub> = K &middot; v&sup2;/2g con la velocidad de cada linea; edita la cantidad instalada</span>
+        </div>
+        <div class="table-wrap">
+          <table class="acc-table">
+            <thead>
+              <tr>
+                <th>Elemento</th>
+                <th class="num">K</th>
+                <th class="num">Succion (cant.)</th>
+                <th class="num">Impulsion (cant.)</th>
+                <th class="num">Perdida (m)</th>
+              </tr>
+            </thead>
+            <tbody id="acc-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2"><strong>Totales</strong></td>
+                <td class="num" id="acc-ksuc">&mdash;</td>
+                <td class="num" id="acc-kimp">&mdash;</td>
+                <td class="num" id="acc-hmtot">&mdash;</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="note" id="acc-resumen"></p>
+        <details class="acc-fuentes">
+          <summary>De donde salen los K</summary>
+          <p class="note">Codos, uniones y valvulas: Crane TP-410 y Engineering ToolBox (coeficientes de perdida menor). Entradas y salidas: Crane TP-410. Toma de fondo: entrada recta (0,5) + canasta (1,5). Filtros: valor tipico de fabricante con malla limpia; obstruidos valen 3-4 veces mas, y un filtro de cartucho se cotiza por su caida de presion (a 0,2 bar y 0,5 L/s en PEAD 32 equivale a K 47,5). Codo PEAD de radio largo: 0,2; codo roscado metalico: 1,5. Cada suma K se multiplica por la carga de velocidad de su linea: 0,044 m en la impulsion (0,93 m/s) y 0,018 m en la succion (0,60 m/s). Pasa el puntero por cada fila para ver la fuente.</p>
+        </details>
       </div>
 
       <div class="card">
@@ -599,8 +650,12 @@
             <table class="kw">
               <tbody>
                 <tr><td>Caudal</td><td id="out-q">&mdash;</td></tr>
-                <tr><td>Velocidad</td><td id="out-v">&mdash;</td></tr>
-                <tr><td>Perdida hf (friccion + menores)</td><td id="out-hf">&mdash;</td></tr>
+                <tr><td>Velocidad (impulsion)</td><td id="out-v">&mdash;</td></tr>
+                <tr><td>Friccion de impulsion (f&middot;L/D)</td><td id="out-hf">&mdash;</td></tr>
+                <tr><td>Menores de impulsion (&Sigma;K&middot;v&sup2;/2g)</td><td id="out-hmimp">&mdash;</td></tr>
+                <tr><td>Friccion de succion</td><td id="out-hfsu">&mdash;</td></tr>
+                <tr><td>Menores de succion (&Sigma;K&middot;v&sup2;/2g)</td><td id="out-hmsu">&mdash;</td></tr>
+                <tr><td>Perdida total</td><td id="out-hftot">&mdash;</td></tr>
                 <tr><td>Altura manometrica H</td><td><strong id="out-h">&mdash;</strong></td></tr>
                 <tr><td>Presion de trabajo</td><td id="out-p">&mdash;</td></tr>
                 <tr><td>Cierre de la bomba (H0 de la curva)</td><td id="out-cierre">&mdash;</td></tr>
@@ -654,7 +709,7 @@
       <div class="card">
         <h2>Curvas y punto de trabajo</h2>
         <svg id="grafico" viewBox="0 0 760 420" role="img" aria-label="Curva del sistema y curva de la bomba"></svg>
-        <p class="note">Sistema: H = &Delta;z + p + (f&middot;L/D + K)&middot;v&sup2;/2g. Bomba: tabla del fabricante (serie Franklin MH). El cierre se lee de la curva (altura a caudal cero).</p>
+        <p class="note">Sistema: H = &Delta;z + p + f&middot;L/D&middot;v&sup2;/2g + K&middot;v&sup2;/2g en cada l&iacute;nea (impulsi&oacute;n y succi&oacute;n). Bomba: tabla del fabricante (serie Franklin MH). El cierre se lee de la curva (altura a caudal cero).</p>
       </div>
     </div>
   </div>
@@ -664,7 +719,7 @@
 </main>
 
 <footer class="wrap">
-  El Maiten &middot; agua &middot; version 2026-12-18 &middot; datos de <code>agua/calculos/resultados/diseno.json</code> y <code>escenarios.csv</code>. Modelo hidraulico simplificado; sin modulo economico.
+  El Maiten &middot; agua &middot; version 2026-12-23 &middot; datos de <code>agua/calculos/resultados/diseno.json</code> y <code>escenarios.csv</code>. Modelo hidraulico simplificado: friccion Darcy + perdidas menores por accesorio (K&middot;v&sup2;/2g con la velocidad de cada linea); sin modulo economico.
 </footer>
 
 <script>
@@ -776,6 +831,30 @@ var PUMPS = [
    q: Q35, h: [104, 95.5, 93, 90.5, 87.5, 83.5, 79.5, 75, 70, 64, 50]}
 ];
 
+/* Catalogo de accesorios: K por unidad y cantidad instalada por defecto en cada linea.
+   Espeja datos/accesorios.csv (mismos K y mismas cantidades). La suma K se multiplica por la
+   carga de velocidad de la linea donde va el accesorio: h_m = K * v^2 / (2g). */
+var ACCESORIOS = [
+  {clave:"codo_90_pead", grupo:"Codos", elemento:"Codo 90° PEAD radio largo", K:0.20, fuente:"Crane TP-410 vía Engineering ToolBox (radio largo 90°: 0,2)", ns:1, ni:2},
+  {clave:"codo_45_pead", grupo:"Codos", elemento:"Codo 45° PEAD radio largo", K:0.20, fuente:"Crane TP-410 vía Engineering ToolBox (radio largo 45°: 0,2)", ns:0, ni:4},
+  {clave:"codo_90_roscado", grupo:"Codos", elemento:"Codo 90° roscado (metal/bronce)", K:1.50, fuente:"Engineering ToolBox (threaded regular 90°: 1,5)", ns:0, ni:0},
+  {clave:"codo_45_roscado", grupo:"Codos", elemento:"Codo 45° roscado", K:0.40, fuente:"Engineering ToolBox (threaded 45°: 0,4)", ns:0, ni:0},
+  {clave:"union_pead", grupo:"Uniones", elemento:"Unión universal PEAD (compresión)", K:0.08, fuente:"Engineering ToolBox (threaded union: 0,08)", ns:2, ni:2},
+  {clave:"te_linea", grupo:"Uniones", elemento:"Te, paso directo (PEAD)", K:0.20, fuente:"Engineering ToolBox (tee flanged line flow: 0,2)", ns:0, ni:0},
+  {clave:"te_derivacion", grupo:"Uniones", elemento:"Te, derivación", K:1.00, fuente:"Engineering ToolBox (tee flanged branch: 1,0)", ns:0, ni:0},
+  {clave:"valvula_bola", grupo:"Válvulas", elemento:"Válvula de bola abierta", K:0.05, fuente:"Engineering ToolBox (ball valve fully open: 0,05)", ns:1, ni:1},
+  {clave:"valvula_compuerta", grupo:"Válvulas", elemento:"Válvula de compuerta abierta", K:0.15, fuente:"Engineering ToolBox (gate valve fully open: 0,15)", ns:0, ni:0},
+  {clave:"valvula_retencion", grupo:"Válvulas", elemento:"Válvula de retención de clapeta", K:2.00, fuente:"Engineering ToolBox / Crane TP-410 (swing check: 2,0)", ns:0, ni:1},
+  {clave:"valvula_pie", grupo:"Válvulas", elemento:"Válvula de pie con colador", K:2.00, fuente:"Rango 1,5-7 según tipo (Crane: poppet con canasta ≈7); usar el del fabricante", ns:0, ni:0},
+  {clave:"filtro_y", grupo:"Filtros", elemento:"Filtro Y (malla limpia)", K:2.00, fuente:"Típico de fabricante (rango 1,5-3,0); sucio 3-4 veces", ns:0, ni:0},
+  {clave:"filtro_canasta", grupo:"Filtros", elemento:"Filtro canasta (limpio)", K:1.50, fuente:"Típico de fabricante; sucio 3-4 veces", ns:0, ni:0},
+  {clave:"filtro_cartucho", grupo:"Filtros", elemento:"Filtro de cartucho (K equivalente)", K:47.50, fuente:"Δp típico 0,2 bar a 0,5 L/s en PEAD 32: K = 2g·Δh/v²; usar el Δp del fabricante", ns:0, ni:0},
+  {clave:"entrada_fondo", grupo:"Toma y descarga", elemento:"Toma de fondo con colador (pasamuros)", K:2.00, fuente:"Crane TP-410: entrada recta 0,5 + canasta 1,5", ns:1, ni:0},
+  {clave:"salida_estanque", grupo:"Toma y descarga", elemento:"Descarga a estanque", K:1.00, fuente:"Crane TP-410 (pipe exit: 1,0)", ns:0, ni:1},
+  {clave:"reduccion", grupo:"Otros", elemento:"Reducción / adaptador (contracción)", K:0.50, fuente:"Crane TP-410 (sudden contraction: 0,5)", ns:1, ni:0},
+  {clave:"otro", grupo:"Otros", elemento:"Otro accesorio (K libre)", K:0.00, fuente:"Definido por el usuario: edita K y cantidad", ns:0, ni:0, libre:true}
+];
+
 var G = 9.81, RHO = 998, MOTORES = [0.75, 1.1, 1.5, 2.2, 3.0, 4.0];
 
 function firstEl(key) { return document.querySelector('[data-key="' + key + '"]'); }
@@ -795,12 +874,20 @@ function setField(key, value) {
 
 function areaD(d_mm) { return Math.PI * Math.pow(d_mm / 1000, 2) / 4; }
 
-function hfDe(q_ls, d_mm, L, K, f) {
-  var v = (q_ls / 1000) / areaD(d_mm);
-  return (f * L / (d_mm / 1000) + K) * v * v / (2 * G);
+/* Perdidas de las dos lineas: friccion Darcy + menores (K v^2/2g con la velocidad de cada linea) */
+function perdidasHidr(q_ls, s) {
+  var v = (q_ls / 1000) / areaD(s.dint);
+  var vs = (q_ls / 1000) / areaD(s.succId);
+  var cv = v * v / (2 * G), cvs = vs * vs / (2 * G);
+  var hf = s.f * s.L / (s.dint / 1000) * cv;
+  var hfS = s.f * s.succL / (s.succId / 1000) * cvs;
+  var hmI = s.Kimp * cv;
+  var hmS = s.Ksucc * cvs;
+  return {v: v, vs: vs, cv: cv, cvs: cvs, hf: hf, hfS: hfS, hmI: hmI, hmS: hmS,
+          total: hf + hmI + hfS + hmS};
 }
 function hsys(q_ls, s) {
-  return s.z + s.pres + hfDe(q_ls, s.dint, s.L, s.K, s.f);
+  return s.z + s.pres + perdidasHidr(q_ls, s).total;
 }
 
 function pumpH(p, q_ls) {
@@ -839,8 +926,17 @@ function motorComercial(peje) {
 
 function leerEstado() {
   var s = {};
-  s.L = val("largo"); s.z = val("desnivel"); s.pres = val("presion"); s.K = val("k");
-  s.od = val("od"); s.dint = Math.max(val("dint"), 0.001); s.f = val("f");
+  s.L = val("largo"); s.z = val("desnivel"); s.pres = val("presion"); s.f = val("f");
+  s.succL = val("succL"); s.succId = Math.max(val("succId"), 0.001);
+  s.od = val("od"); s.dint = Math.max(val("dint"), 0.001);
+  s.acc = []; s.Kimp = 0; s.Ksucc = 0;
+  for (var i = 0; i < ACCESORIOS.length; i++) {
+    var a = ACCESORIOS[i];
+    var ka = a.libre ? val("KLibre") : a.K;
+    var ns = val("accS_" + a.clave), ni = val("accI_" + a.clave);
+    s.acc.push({clave: a.clave, K: ka, ns: ns, ni: ni});
+    s.Ksucc += ka * ns; s.Kimp += ka * ni;
+  }
   s.personas = val("personas"); s.dotacion = val("dotacion"); s.diasobj = val("diasobj");
   s.e1nom = val("e1nom"); s.e1d = Math.max(val("e1d"), 0.01); s.e1par = val("e1par");
   s.e2nom = val("e2nom"); s.e2d = Math.max(val("e2d"), 0.01); s.e2res = val("e2res");
@@ -861,6 +957,10 @@ function updateDiagram(s, r) {
   $("dg-aut").textContent = fmt(r.auto, 1);
   $("dg-peje").textContent = fmt(r.peje, 2);
   $("dg-dz").textContent = fmt(s.z, 0) + " m";
+  $("dg-kimp").textContent = fmt(s.Kimp, 2);
+  $("dg-ksuc").textContent = fmt(s.Ksucc, 2);
+  $("dg-hm").textContent = fmt(r.hm, 2);
+  $("dg-hftot").textContent = fmt(r.hf, 2);
   var frac1 = Math.max(0.03, Math.min(1, r.u1 / Math.max(s.e1nom, 1)));
   var h1 = 95 * frac1, y1 = 436 - h1;
   $("dg-e1-water").setAttribute("y", y1.toFixed(1));
@@ -874,9 +974,9 @@ function updateDiagram(s, r) {
 function recalc() {
   var s = leerEstado();
   var q = s.qdis;
-  var v = (q / 1000) / areaD(s.dint);
-  var hf = hfDe(q, s.dint, s.L, s.K, s.f);
-  var H = s.z + s.pres + hf;
+  var ph = perdidasHidr(q, s);
+  var v = ph.v;
+  var H = s.z + s.pres + ph.total;
   var pbar = H / 10.197;
   var p = s.pump;
   var op = puntoOperacion(p, s);
@@ -912,7 +1012,11 @@ function recalc() {
   /* salidas punto de diseno */
   $("out-q").textContent = fmt(q, 2) + " L/s (" + fmt(q * 3.6, 2) + " m3/h)";
   $("out-v").textContent = fmt(v, 2) + " m/s";
-  $("out-hf").textContent = fmt(hf, 2) + " m";
+  $("out-hf").textContent = fmt(ph.hf, 2) + " m";
+  $("out-hmimp").textContent = fmt(ph.hmI, 2) + " m (K " + fmt(s.Kimp, 2) + ")";
+  $("out-hfsu").textContent = fmt(ph.hfS, 2) + " m (v " + fmt(ph.vs, 2) + " m/s)";
+  $("out-hmsu").textContent = fmt(ph.hmS, 2) + " m (K " + fmt(s.Ksucc, 2) + ")";
+  $("out-hftot").textContent = fmt(ph.total, 2) + " m";
   $("out-h").textContent = fmt(H, 1) + " m";
   $("out-p").textContent = fmt(pbar, 1) + " bar";
   $("out-cierre").textContent = fmt(h0, 1) + " m = " + fmt(cierre, 1) + " bar";
@@ -987,7 +1091,9 @@ function recalc() {
   }
   $("veredictos").innerHTML = html;
 
-  updateDiagram(s, {u1: u1, m1: m1, u2: u2, m2: m2, ut: ut, demanda: demanda, auto: auto, v: v, hf: hf, peje: peje});
+  updateAccTable(s, ph);
+  updateDiagram(s, {u1: u1, m1: m1, u2: u2, m2: m2, ut: ut, demanda: demanda, auto: auto, v: v,
+                    hf: ph.total, hm: ph.hmI + ph.hmS, peje: peje});
   dibujar(s, p, op);
 }
 
@@ -1069,8 +1175,51 @@ function dibujar(s, p, op) {
   $("grafico").innerHTML = sHtml;
 }
 
+/* ---------- tabla de accesorios (se construye desde ACCESORIOS) ---------- */
+function escAttr(txt) {
+  return String(txt).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+function buildAccesorios() {
+  var body = $("acc-body");
+  if (!body) return;
+  var html = "", grupo = "";
+  for (var i = 0; i < ACCESORIOS.length; i++) {
+    var a = ACCESORIOS[i];
+    if (a.grupo !== grupo) {
+      html += '<tr class="grp"><td colspan="5">' + a.grupo + '</td></tr>';
+      grupo = a.grupo;
+    }
+    var kCell = a.libre
+      ? '<input type="number" data-key="KLibre" value="0" step="0.1" min="0">'
+      : fmt(a.K, 2);
+    html += '<tr title="' + escAttr(a.fuente) + '">' +
+            '<td>' + a.elemento + '</td>' +
+            '<td class="num kcell">' + kCell + '</td>' +
+            '<td class="num"><input type="number" data-key="accS_' + a.clave + '" value="' + a.ns + '" step="1" min="0"></td>' +
+            '<td class="num"><input type="number" data-key="accI_' + a.clave + '" value="' + a.ni + '" step="1" min="0"></td>' +
+            '<td class="num" id="acc-loss_' + a.clave + '">&mdash;</td></tr>';
+  }
+  body.innerHTML = html;
+}
+
+function updateAccTable(s, ph) {
+  for (var i = 0; i < s.acc.length; i++) {
+    var a = s.acc[i];
+    var loss = a.K * (a.ns * ph.cvs + a.ni * ph.cv);
+    $("acc-loss_" + a.clave).textContent = fmt(loss, 3);
+  }
+  $("acc-ksuc").textContent = "\u03a3K = " + fmt(s.Ksucc, 2);
+  $("acc-kimp").textContent = "\u03a3K = " + fmt(s.Kimp, 2);
+  $("acc-hmtot").textContent = fmt(ph.hmI + ph.hmS, 3);
+  $("acc-resumen").textContent =
+    "Suma K por linea x su carga de velocidad (v\u00b2/2g): succion " + fmt(s.Ksucc, 2) + " x " +
+    fmt(ph.cvs, 4) + " m = " + fmt(ph.hmS, 3) + " m (v " + fmt(ph.vs, 2) + " m/s); impulsion " +
+    fmt(s.Kimp, 2) + " x " + fmt(ph.cv, 4) + " m = " + fmt(ph.hmI, 3) + " m (v " + fmt(ph.v, 2) + " m/s).";
+}
+
 /* ---------- inicializacion de la calculadora ---------- */
 (function initCalc() {
+  buildAccesorios();
   // opciones de los selectores
   var pipeKeys = [25, 32, 40, 50, 63, 75, 90, 110];
   var pipeSel = document.querySelectorAll('select[data-key="pipe"]');
